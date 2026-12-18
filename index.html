@@ -1,0 +1,2252 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nguyễn Đình Nghĩa, Portfolio kỹ thuật số</title>
+<meta name="description" content="Portfolio kỹ thuật số của Nguyễn Đình Nghĩa, HUS: bảy bài tập môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo.">
+<link rel="icon" href="assets/logo-hus.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@200;400;600&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--paper:#fff;--wash:#f2f7fb;--ink:#10243a;--moss:#526173;--blue:#0a78c2;--line:#dfe7ee;--red:#ed1c24;--sun:#fff200;--ease:cubic-bezier(.2,.8,.2,1);--g:clamp(20px,5vw,64px);--nw:clamp(48px,10vw,120px);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0b141d;--wash:#111d29;--ink:#e8f1f9;--moss:#9fb2c4;--blue:#5cb8f5;--line:#213243;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0b141d;--wash:#111d29;--ink:#e8f1f9;--moss:#9fb2c4;--blue:#5cb8f5;--line:#213243;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{background:var(--paper);color:var(--moss);font:400 clamp(1rem,.95rem + .25vw,1.125rem)/1.7 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+#bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:30;background:var(--red);transform:scaleX(var(--p,0));transform-origin:left}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) max(var(--g),calc((100% - 1180px)/2)) 14px;background:color-mix(in srgb,var(--paper) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .4s}
+header.s{border-color:var(--line)}
+.mk{font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.mk::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--red)}
+nav{display:flex;gap:clamp(16px,3vw,32px);font-size:.875rem}
+nav a{position:relative;text-decoration:none;padding:4px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+nav a:hover::after,nav a.on::after{transform:none}
+nav a.on{color:var(--ink)}
+.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;display:flex;min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("assets/truong-hus.jpg") center 30%/cover;transform:scale(1.1);animation:zo 3.2s var(--ease) forwards}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,40,76,.5),rgba(9,40,76,.7) 55%,rgba(6,26,50,.92))}
+@keyframes zo{to{transform:none}}
+.hin{width:100%;max-width:calc(1180px + 2*var(--g));margin:auto;padding:120px var(--g) clamp(32px,6vh,64px);display:flex;flex-direction:column;justify-content:flex-end}
+.school{display:flex;align-items:center;gap:16px;margin-bottom:clamp(24px,5vh,48px)}
+.school img{width:clamp(64px,9vw,92px);height:auto;padding:9px;background:#fff;border-radius:24px;animation:pop2 1s var(--ease) .2s both}
+.school span{font-size:.95rem;line-height:1.45;opacity:0;animation:fade 1s ease .6s forwards}
+@keyframes pop2{from{scale:.5;opacity:0}}
+.stripe{position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--red) 0 34%,var(--sun) 34% 56%,#1089d6 56%);transform:scaleX(0);transform-origin:left;animation:ln 1.6s var(--ease) 1.6s forwards}
+.hero h1{color:#fff}
+.hero .lead{color:rgba(255,255,255,.9)}
+.hero .track::before{background:rgba(255,255,255,.35)}
+.hero .track a{color:rgba(255,255,255,.85)}
+.hero .track a b{color:#fff}
+.hero .track a::before{background:rgba(255,255,255,.15);border-color:#fff}
+.hero .track a:hover::before,.hero .track a:focus-visible::before{background:var(--sun);border-color:var(--sun)}
+h1,h2{font-weight:200;color:var(--ink)}
+h1{font-size:clamp(3.4rem,14vw,11rem);line-height:1;letter-spacing:-.05em}
+h2{font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.08;letter-spacing:-.035em;max-width:14ch}
+.w{display:inline-block;vertical-align:top;overflow:hidden;padding:.2em 0 .12em;margin:-.2em 0 -.12em}
+.w i{display:inline-block;font-style:normal}
+.js .w i{transform:translateY(115%);transition:transform 1.2s var(--ease) calc(var(--d)*.11s)}
+.js .go .w i,.js .w.go i{transform:none}
+.lead{max-width:34rem;margin:clamp(20px,4vh,40px) 0 clamp(48px,10vh,104px);font-size:clamp(1.05rem,1rem + .4vw,1.3rem);opacity:0;animation:fade 1s ease .9s forwards}
+@keyframes fade{to{opacity:1}}
+.track{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);position:relative;padding:28px 0 0}
+.track::before{content:"";position:absolute;top:6px;left:0;right:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;animation:ln 1.4s var(--ease) 1.2s forwards}
+@keyframes ln{to{transform:none}}
+.track a{position:relative;display:block;padding-right:6px;font-size:clamp(.6rem,2.1vw,.9rem);line-height:1.4;text-decoration:none;opacity:0;animation:fade .8s ease calc(1.35s + var(--i)*.14s) forwards;transition:color .3s}
+.track a b{font-weight:600;color:var(--ink)}
+.track a::before{content:"";position:absolute;top:-28px;left:0;width:13px;height:13px;border-radius:50%;background:var(--paper);border:1px solid var(--ink);scale:0;animation:pop .8s var(--ease) calc(1.35s + var(--i)*.14s) forwards;transition:background .35s,border-color .35s,transform .45s var(--ease)}
+@keyframes pop{to{scale:1}}
+.track a:hover::before,.track a:focus-visible::before{background:var(--blue);border-color:var(--blue);transform:scale(1.5)}
+.sec{padding:clamp(88px,16vh,176px) var(--g)}
+.wrap{max-width:1180px;margin:auto}
+.grid2{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px)}
+.big{font-size:clamp(1.2rem,1.1rem + 1vw,1.7rem);line-height:1.5;color:var(--ink)}
+dl{margin-top:48px;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:9rem 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+dt{font-size:.9rem}
+dd{color:var(--ink)}
+.ph{color:var(--moss);font-style:italic}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(64px,11vh,120px);border-top:1px solid var(--line)}
+.trio>div{padding:28px 28px 0 0}
+.trio>div+div{padding-left:28px;border-left:1px solid var(--line)}
+h3{font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:10px}
+#list{margin-top:clamp(40px,8vh,88px)}
+.row{position:relative;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.row:hover::after,.row.open::after{transform:none}
+.hd{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:var(--nw) 1fr 40px;align-items:center;gap:8px;width:100%;padding:clamp(22px,4vw,40px) 0}
+.hd:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:6px}
+.n{font-weight:200;font-size:clamp(2.4rem,7vw,5rem);line-height:1;letter-spacing:-.04em;color:var(--ink);transition:color .4s}
+.t{display:block;transition:transform .6s var(--ease)}
+.t b{display:block;font-weight:400;font-size:clamp(1.15rem,1rem + 1.6vw,2rem);line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
+.t small{display:block;margin-top:6px;font-size:.9rem;line-height:1.5}
+.hd:hover .t{transform:translateX(10px)}
+.hd:hover .n,.open .n{color:var(--blue)}
+.pl{position:relative;width:20px;height:20px;justify-self:end}
+.pl::before,.pl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ink);transition:transform .6s var(--ease)}
+.pl::after{transform:rotate(90deg)}
+.open .pl::after{transform:none}
+.pn{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .7s var(--ease),visibility 0s .7s}
+.open .pn{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.pn>div{overflow:hidden;min-height:0}
+.in{max-width:calc(var(--nw) + 8px + 40rem);padding:0 24px clamp(28px,5vw,48px) calc(var(--nw) + 8px)}
+.in p{color:var(--ink)}
+.fx{list-style:none;padding:0;margin-top:20px}
+.fx li{padding:10px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .6s var(--ease)}
+.open .fx li{opacity:1;transform:none;transition-delay:calc(.15s + var(--k)*.08s)}
+.js .rv{opacity:0;transition:opacity 1.1s ease calc(var(--d,0)*.12s)}
+.js .rv.go{opacity:1}
+.end{margin-top:clamp(80px,14vh,160px);font-weight:200;font-size:clamp(2.2rem,7vw,5.5rem);line-height:1.05;letter-spacing:-.04em;color:var(--ink)}
+.top{display:inline-block;margin-top:28px;padding-bottom:2px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--blue)}
+footer{max-width:calc(1180px + 2*var(--g));margin:auto;padding:28px var(--g) 48px;font-size:.85rem}
+.vid{margin-top:24px;max-width:46rem}
+.vp{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:flex-end;width:100%;aspect-ratio:16/9;padding:clamp(16px,3vw,28px);border-radius:14px;overflow:hidden;color:#fff;background:linear-gradient(135deg,#0a2a4d,#0e6fb8);box-shadow:inset 0 -5px 0 var(--sun)}
+.vp:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.pb{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:#fff;transition:transform .5s var(--ease)}
+.pb::after{content:"";position:absolute;left:27px;top:20px;border:14px solid transparent;border-left:22px solid var(--red);border-right:0}
+.vp:hover .pb{transform:scale(1.12)}
+.vt{font-weight:600;font-size:clamp(1rem,.9rem + .6vw,1.25rem);line-height:1.35}
+.vt small{display:block;font-weight:400;font-size:.85rem;opacity:.85}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
+.vl{display:inline-block;margin-top:12px;color:var(--ink);font-size:.9rem;border-bottom:1px solid var(--blue)}
+.vf{padding:20px;border:1px solid var(--line);border-radius:14px;color:var(--ink)}
+.rb{all:unset;cursor:pointer;display:inline-block;margin-top:22px;padding-bottom:2px;color:var(--ink);border-bottom:1px solid var(--blue);transition:color .3s}
+.rb:hover{color:var(--blue)}
+.rb:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+.rdw{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;align-items:flex-end;background:rgba(9,40,76,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .45s ease}
+.rdw[hidden]{display:none}
+.rdw.on{opacity:1}
+.rdp{width:min(920px,100%);height:calc(100% - clamp(16px,6vh,56px));display:flex;flex-direction:column;overflow:hidden;background:var(--paper);border-radius:20px 20px 0 0;transform:translateY(48px);transition:transform .7s var(--ease);padding-bottom:env(safe-area-inset-bottom,0px)}
+.rdw.on .rdp{transform:none}
+.rdh{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px clamp(20px,4vw,40px);border-bottom:1px solid var(--line);color:var(--ink);font-weight:600}
+#rdx{all:unset;cursor:pointer;color:var(--blue);padding:6px 2px}
+#rdx:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.rd{flex:1;overflow:auto;overscroll-behavior:contain;padding:clamp(20px,4vw,48px);color:var(--ink);line-height:1.75}
+.rd h1,.rd h2,.rd h3{font-weight:600;line-height:1.3;margin:2em 0 .6em}
+.rd h1{font-size:1.5rem}.rd h2{font-size:1.3rem}.rd h3{font-size:1.1rem}
+.rd p,.rd ul,.rd ol{margin:0 0 1em}
+.rd ul,.rd ol{padding-left:1.4em}
+.rd img{display:block;max-width:100%;height:auto;margin:1em auto;border:1px solid var(--line);border-radius:8px}
+.rd table{display:block;overflow-x:auto;max-width:100%;border-collapse:collapse;margin:1em 0;font-size:.9rem;line-height:1.5}
+.rd th,.rd td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.rd td p{margin:0}
+.rd th{background:var(--wash)}
+.rd a{color:var(--blue)}
+@media(max-width:800px){.grid2,.trio{grid-template-columns:1fr}.trio>div{padding-right:0}.trio>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:28px}dl div{grid-template-columns:7rem 1fr}.in{padding-right:0}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}html{scroll-behavior:auto}}
+@media print{.rdw{display:none}header,#bar,body::before{display:none}.js .rv,.fx li{opacity:1!important;transform:none!important}.js .w i{transform:none!important}.pn{grid-template-rows:1fr!important;visibility:visible!important}.hero{min-height:0}.lead,.track a{animation:none!important;opacity:1!important}.track::before{animation:none!important;transform:none!important}.track a::before{animation:none!important;scale:1!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><a class="mk" href="#top">Nghĩa</a><nav><a href="#intro">Giới thiệu</a><a href="#projects">Dự án</a><a href="#summary">Tổng kết</a></nav></header>
+<main id="top">
+<section class="hero"><div class="hin">
+<div class="school"><img src="assets/logo-hus.webp" alt="Logo Trường Đại học Khoa học Tự nhiên"><span>Trường Đại học Khoa học Tự nhiên<br>Học phần VNU1001</span></div>
+<h1><span class="w"><i style="--d:0">Nguyễn</i></span> <span class="w"><i style="--d:1">Đình</i></span><br><span class="w"><i style="--d:2">Nghĩa</i></span></h1>
+<p class="lead">Bảy bài tập của môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo, gom lại thành một sản phẩm.</p>
+<ol class="track" aria-label="Bảy dự án"></ol>
+</div><i class="stripe"></i></section>
+
+<section id="intro" class="sec"><div class="wrap">
+<div class="grid2">
+<h2>Một portfolio, bảy bài học.</h2>
+<div class="rv">
+<p class="big">Mình là sinh viên Toán-Tin tại HUS, thích sửa máy và nghịch công nghệ. Portfolio này gom những gì mình đã học trong môn Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo thành một nơi dễ xem, dễ chia sẻ và dễ nhìn lại.</p>
+<dl>
+<div><dt>Họ tên</dt><dd>Nguyễn Đình Nghĩa</dd></div>
+<div><dt>Mã sinh viên</dt><dd>26002820</dd></div>
+<div><dt>Trường</dt><dd>HUS</dd></div>
+<div><dt>Lớp học phần</dt><dd>VNU1001_QHT14</dd></div>
+<div><dt>Ngành học</dt><dd>Toán-Tin (K71A2)</dd></div>
+<div><dt>Sở thích</dt><dd>Thích sửa chữa máy tính và nghịch công nghệ. Mình tự dựng file server, game server và chạy AI cục bộ trên một máy Linux, điều chỉnh từ xa qua mạng LAN.</dd></div>
+</dl>
+</div>
+</div>
+<div class="trio">
+<div class="rv"><h3>Mục tiêu học tập</h3><p>Dùng công cụ số và AI để học hiệu quả, tìm đúng nguồn, trình bày rõ ràng và trung thực.</p></div>
+<div class="rv" style="--d:1"><h3>Định hướng phát triển</h3><p>Giữ thói quen sắp xếp dữ liệu gọn gàng, kiểm chứng thông tin và dùng AI có trách nhiệm trong học tập, nghiên cứu.</p></div>
+<div class="rv" style="--d:2"><h3>Mục tiêu của Portfolio</h3><p>Thể hiện các kỹ năng số đã học và lưu sản phẩm cá nhân ở một nơi dễ truy cập, dễ chia sẻ.</p></div>
+</div>
+</div></section>
+
+<section id="projects" class="sec"><div class="wrap">
+<h2>Bảy bài tập, một sản phẩm.</h2>
+<div id="list"></div>
+</div></section>
+
+<section id="summary" class="sec"><div class="wrap">
+<h2>Nhìn lại hành trình.</h2>
+<div class="trio">
+<div class="rv"><h3>Trải nghiệm</h3><p>Làm portfolio giúp mình nhìn cả học kỳ như một quy trình: sắp xếp dữ liệu, tìm nguồn đáng tin, hỏi AI đúng cách, rồi sáng tạo và tự đặt giới hạn cho việc dùng AI.</p></div>
+<div class="rv" style="--d:1"><h3>Kiến thức và kỹ năng quan trọng nhất</h3><p>Tổ chức dữ liệu, tìm kiếm và đánh giá nguồn, viết prompt, hợp tác trực tuyến, dùng AI tạo sinh và giữ liêm chính học thuật.</p></div>
+<div class="rv" style="--d:2"><h3>Điều tâm đắc và thách thức</h3><p>Tâm đắc nhất là thấy prompt rõ ràng cải thiện kết quả ngay. Thách thức là AI hay đưa số liệu thiếu nguồn hoặc gán sai nguồn, nên mọi con số đều phải kiểm chứng chéo.</p></div>
+</div>
+<p class="end rv">Cảm ơn bạn đã xem.</p>
+<a class="top rv" href="#top">Về đầu trang</a>
+</div></section>
+</main>
+<footer>Nguyễn Đình Nghĩa, MSV 26002820, HUS. Portfolio kỹ thuật số 2026.</footer>
+<div id="rd" class="rdw" role="dialog" aria-modal="true" aria-labelledby="rdt" hidden><div class="rdp"><div class="rdh"><span id="rdt"></span><button id="rdx" type="button">Đóng</button></div><article class="rd" id="rdb"></article></div></div>
+<template id="rp1"><p><strong>BÀI THỰC HÀNH QUẢN LÝ TỆP VÀ THƯ MỤC</strong></p>
+<p>Sử dụng File Explorer trên Windows</p>
+<p>Sinh viên thực hiện: Nguyễn Đình Nghĩa – MSV: 26002820 - HUS</p>
+<h2>Bước 1: Mở File Explorer</h2>
+<p>Nhấn tổ hợp phím Windows + E hoặc nhấp vào biểu tượng thư mục màu vàng trên thanh tác vụ.</p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-eb7a9d85.jpg"></p>
+<p><em>Hình 1</em></p>
+<h2>Bước 2: Truy cập ổ đĩa/thư mục</h2>
+<p>Ở cột bên trái, nhấp vào This PC, sau đó nhấp đúp vào một ổ đĩa không phải ổ hệ thống (ví dụ: ổ D: hoặc E:). Nếu chỉ có ổ C:, hãy vào thư mục Documents.</p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-b1ca08e6.jpg"></p>
+<p><em>Hình 2</em></p>
+<h2>Bước 3: Tạo thư mục mới</h2>
+<p>Nhấp chuột phải vào khoảng trống, chọn New &gt; Folder. Đặt tên thư mục là ThucHanh_hotensinhvien (ví dụ: ThucHanh_NguyenVanA) rồi nhấn Enter.</p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-a6f0a2a5.jpg"></p>
+<p><em>Hình 3</em></p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-69ec8ad6.jpg"></p>
+<p><em>Hình 4</em></p>
+<h2>Bước 4: Vào thư mục vừa tạo</h2>
+<p>Nhấp đúp vào thư mục ThucHanh_NguyenVanA để mở.</p>
+<h2>Bước 5: Tạo tệp tin văn bản</h2>
+<p>Nhấp chuột phải vào khoảng trống, chọn New &gt; Text Document. Đặt tên là GhiChu.txt rồi nhấn Enter.</p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-46959e15.jpg"></p>
+<p><em>Hình 5</em></p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-7be3bf8e.jpg"></p>
+<p><em>Hình 6</em></p>
+<h2>Bước 6: Đổi tên tệp tin</h2>
+<p>Nhấp chuột phải vào tệp GhiChu.txt, chọn Rename. Đổi tên thành GhiChuQuanTrong.txt rồi nhấn Enter.</p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-b2829cfe.jpg"></p>
+<p><em>Hình 7</em></p>
+<h2>Bước 7: Tạo thư mục con</h2>
+<p>Trong thư mục ThucHanh_NguyenVanA, nhấp chuột phải, chọn New &gt; Folder. Đặt tên là TaiLieu.</p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-00022c94.jpg"></p>
+<p><em>Hình 8</em></p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-d2a21576.jpg"></p>
+<p><em>Hình 9</em></p>
+<h2>Bước 8: Sao chép tệp tin (Copy &amp; Paste)</h2>
+<ul>
+<li><p>Nhấp chuột phải vào tệp GhiChuQuanTrong.txt, chọn Copy (hoặc chọn tệp rồi nhấn Ctrl + C).</p></li>
+</ul>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-732f628c.jpg"></p>
+<p><em>Hình 10</em></p>
+<ul>
+<li><p>Nhấp đúp vào thư mục TaiLieu, nhấp chuột phải vào khoảng trống bên trong, chọn Paste (hoặc nhấn Ctrl + V). Bây giờ có một bản sao của tệp trong thư mục TaiLieu.</p></li>
+</ul>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-75db101e.jpg"></p>
+<p><em>Hình 11</em></p>
+<h2>Bước 9: Di chuyển tệp tin (Cut &amp; Paste)</h2>
+<ul>
+<li><p>Quay lại thư mục ThucHanh_NguyenVanA. Tạo một tệp mới tên là DiChuyen.txt.</p></li>
+<li><p>Nhấp chuột phải vào tệp DiChuyen.txt, chọn Cut (hoặc chọn tệp rồi nhấn Ctrl + X).</p></li>
+<li><p>Nhấp đúp vào thư mục TaiLieu, nhấp chuột phải vào khoảng trống, chọn Paste (hoặc nhấn Ctrl + V). Tệp gốc biến mất khỏi vị trí cũ và chỉ còn ở vị trí mới.</p></li>
+</ul>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-2d15705b.jpg"></p>
+<p><em>Hình 12</em></p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-eb9163a8.jpg"></p>
+<p><em>Hình 13</em></p>
+<h2>Bước 10: Xóa tệp tin</h2>
+<p>Trong thư mục TaiLieu, nhấp chuột phải vào tệp GhiChuQuanTrong.txt, chọn Delete. Tệp sẽ được chuyển vào Thùng rác (Recycle Bin).</p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-06e92803.jpg"></p>
+<p><em>Hình 14</em></p>
+<h2>Bước 11: Xóa vĩnh viễn</h2>
+<p>Chọn tệp DiChuyen.txt, nhấn giữ phím Shift và nhấn phím Delete. Một cảnh báo sẽ hiện ra. Nếu đồng ý, tệp sẽ bị xóa vĩnh viễn mà không qua Thùng rác.</p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-10edc167.jpg"></p>
+<p><em>Hình 15</em></p>
+</template>
+<template id="rp2"><p><strong>BÁO CÁO TÌM KIẾM VÀ ĐÁNH GIÁ NGUỒN THÔNG TIN HỌC THUẬT</strong></p>
+<p>Chủ đề: Ứng dụng của đại số tuyến tính trong giảm chiều dữ liệu (PCA và SVD)</p>
+<p>Sinh viên thực hiện: Nguyễn Đình Nghĩa – MSV: 26002820 - HUS</p>
+<p>Bước 1: Lựa chọn chủ đề và phạm vi tìm kiếm</p>
+<p>Chủ đề được chọn: <strong>Ứng dụng của đại số tuyến tính trong giảm chiều dữ liệu – phân tích thành phần chính (PCA) và phân rã giá trị suy biến (SVD).</strong></p>
+<p>Lý do chọn: chủ đề gắn trực tiếp với kiến thức của học phần Đại số tuyến tính (không gian vectơ, cơ sở, số chiều, hạng, giá trị riêng) và có nhiều ứng dụng trong khoa học dữ liệu.</p>
+<ul>
+<li><p><strong>Nội dung:</strong> (1) cơ sở toán học của SVD và xấp xỉ hạng thấp; (2) PCA và ý nghĩa hình học; (3) ứng dụng trong truy hồi thông tin và hệ gợi ý; (4) thuật toán số cho dữ liệu lớn.</p></li>
+<li><p><strong>Giới hạn:</strong> tài liệu tiếng Anh, từ năm 1936 đến nay; không đi sâu vào các mô hình học sâu (như autoencoder).</p></li>
+<li><p><strong>Tính thách thức:</strong> cần kết hợp lý thuyết (chứng minh), thuật toán và ứng dụng, nên phải đối chiếu nhiều loại nguồn.</p></li>
+</ul>
+<p>Bước 2: Tìm kiếm thông tin từ các nguồn</p>
+<p>Từ khóa chính: <em>principal component analysis</em>, <em>singular value decomposition</em>, <em>low-rank approximation</em>, <em>dimensionality reduction</em>, <em>latent semantic analysis</em>. Truy vấn mẫu: (“principal component analysis” OR “singular value decomposition”) AND (review OR survey).</p>
+<ul>
+<li><p><strong>Cơ sở dữ liệu học thuật:</strong> Google Scholar (và CSDL của thư viện trường); sắp xếp theo mức liên quan, lọc theo năm xuất bản và kiểm tra số trích dẫn.</p></li>
+<li><p><strong>Tạp chí khoa học chuyên ngành:</strong> SIAM Review, Psychometrika, Philosophical Transactions of the Royal Society A, Computer (IEEE); mở trang bài báo (trang tạp chí hoặc bản lưu PubMed Central) để kiểm tra thông tin xuất bản.</p></li>
+<li><p><strong>Sách chuyên khảo:</strong> Strang (2016); Golub và Van Loan (2013); Jolliffe (2002); Deisenroth, Faisal và Ong (2020).</p></li>
+<li><p><strong>Nguồn mở trên internet:</strong> bản thảo arXiv, tài liệu chính thức của thư viện scikit-learn, bài giảng mở MIT OpenCourseWare.</p></li>
+<li><p><strong>Nguồn ngoài yêu cầu:</strong> bản thảo tiền công bố (arXiv), tài liệu kỹ thuật phần mềm, bài giảng video mở và bài Wikipedia (dùng để định hướng từ khóa, đối chiếu độ tin cậy).</p></li>
+</ul>
+<table>
+
+<tbody>
+<tr>
+<td><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-9fd3cb16.jpg"></td>
+<td></td>
+<td><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-8698c6c1.jpg"></td>
+</tr>
+<tr>
+<td><em>Hình 1: Kết quả tìm kiếm trên Google Scholar</em></td>
+<td></td>
+<td><em>Hình 2: Trang bài báo Jolliffe và Cadima (2016) trên PubMed Central</em></td>
+</tr>
+</tbody>
+</table>
+<p>Bước 3: Thu thập tài liệu tham khảo</p>
+<p>Đã thu thập <strong>14 tài liệu</strong> (vượt yêu cầu tối thiểu 10), gồm:</p>
+<ul>
+<li><p><strong>6 bài báo khoa học (1936–2016):</strong> Jolliffe và Cadima (2016); Halko, Martinsson và Tropp (2011); Abdi và Williams (2010); Koren, Bell và Volinsky (2009); Deerwester và cộng sự (1990); Eckart và Young (1936).</p></li>
+<li><p><strong>4 sách chuyên khảo/giáo trình:</strong> Strang (2016); Golub và Van Loan (2013); Jolliffe (2002); Deisenroth, Faisal và Ong (2020).</p></li>
+<li><p><strong>4 nguồn mở:</strong> Shlens (2014, arXiv); tài liệu scikit-learn; bài giảng MIT OpenCourseWare 18.06; bài Wikipedia về PCA.</p></li>
+</ul>
+<p>Toàn bộ tài liệu được ghi theo định dạng Harvard ở phần Danh mục tài liệu tham khảo.</p>
+<p>Bước 4: Đánh giá độ tin cậy của từng nguồn</p>
+<p>Mỗi tài liệu được chấm theo 5 tiêu chí, mỗi tiêu chí 0–2 điểm (2: tốt; 1: trung bình; 0: yếu), tổng tối đa 10 điểm:</p>
+<ul>
+<li><p><strong>Tác giả:</strong> chuyên môn và đơn vị công tác của tác giả trong lĩnh vực.</p></li>
+<li><p><strong>Cơ quan xuất bản:</strong> tạp chí/nhà xuất bản học thuật, có bình duyệt hay không.</p></li>
+<li><p><strong>Phương pháp nghiên cứu:</strong> có chứng minh, thực nghiệm hoặc cách trình bày rõ ràng, có thể kiểm chứng.</p></li>
+<li><p><strong>Trích dẫn:</strong> mức độ được các công trình khác trích dẫn (Google Scholar, OpenAlex) và việc dẫn nguồn trong chính tài liệu.</p></li>
+<li><p><strong>Tính cập nhật:</strong> từ 2016 trở lại đây: 2 điểm; 2006–2015: 1 điểm; trước 2006: 0 điểm. Tài liệu nền tảng mất điểm ở tiêu chí này nhưng vẫn có giá trị lịch sử.</p></li>
+</ul>
+<p>Mức tin cậy theo tổng điểm: <strong>Rất cao</strong> (9–10), <strong>Cao</strong> (7–8), <strong>Trung bình</strong> (5–6), <strong>Thấp</strong> (≤ 4). Khi đồng điểm, xếp hạng theo thứ tự: phương pháp nghiên cứu, trích dẫn, năm xuất bản (mới hơn xếp trước).</p>
+<p>Bước 5: Bảng tổng hợp và xếp hạng độ tin cậy</p>
+<p>Kết quả chấm điểm 14 tài liệu được tổng hợp ở Bảng 1 (trang sau). Một số nhận xét chính:</p>
+<ul>
+<li><p>Nhóm đáng tin cậy nhất là bài báo bình duyệt và sách của nhà xuất bản học thuật (hạng 1–10); bài tổng quan của Jolliffe và Cadima (2016) đứng đầu vì đạt điểm tối đa ở cả 5 tiêu chí.</p></li>
+<li><p>Các công trình nền tảng (Eckart và Young, 1936; Deerwester và cộng sự, 1990; Jolliffe, 2002) chỉ mất điểm ở tính cập nhật, vẫn cần dùng để dẫn nguồn gốc khái niệm.</p></li>
+<li><p>Nguồn mở (arXiv, tài liệu scikit-learn, OpenCourseWare) hữu ích để hiểu và thực hành nhưng nên đối chiếu với nguồn bình duyệt; Wikipedia xếp cuối (mức Thấp), chỉ dùng để định hướng từ khóa.</p></li>
+</ul>
+<p><em>Bảng 1: Tổng hợp và xếp hạng độ tin cậy của 14 nguồn thông tin</em></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Hạng</strong></th>
+<th><strong>Tài liệu (tác giả, năm)</strong></th>
+<th><strong>Loại nguồn</strong></th>
+<th><strong>Tác giả</strong></th>
+<th><strong>Cơ quan xuất bản</strong></th>
+<th><strong>Phương pháp nghiên cứu</strong></th>
+<th><strong>Trích dẫn</strong></th>
+<th><strong>Cập nhật</strong></th>
+<th><strong>Tổng /10</strong></th>
+<th><strong>Mức tin cậy</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Jolliffe và Cadima (2016)</td>
+<td>Bài báo (Google Scholar)</td>
+<td>Jolliffe (ĐH Exeter), Cadima (ĐH Lisbon); chuyên gia về PCA (2)</td>
+<td>The Royal Society; tạp chí bình duyệt (2)</td>
+<td>Bài tổng quan bình duyệt, hệ thống hóa PCA và các biến thể (2)</td>
+<td>≈ 16.650 lượt (Google Scholar) (2)</td>
+<td>2016 (2)</td>
+<td><strong>10</strong></td>
+<td><strong>Rất cao</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Golub và Van Loan (2013)</td>
+<td>Sách chuyên khảo</td>
+<td>Golub (Stanford), Van Loan (Cornell) (2)</td>
+<td>Johns Hopkins University Press (2)</td>
+<td>Chuyên khảo thuật toán, có phân tích sai số (2)</td>
+<td>Rất cao (2)</td>
+<td>2013; ấn bản 4 (1)</td>
+<td><strong>9</strong></td>
+<td><strong>Rất cao</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Halko, Martinsson và Tropp (2011)</td>
+<td>Bài báo (tạp chí SIAM Review)</td>
+<td>Halko, Martinsson (ĐH Colorado), Tropp (Caltech) (2)</td>
+<td>SIAM; tạp chí toán ứng dụng bình duyệt (2)</td>
+<td>Lý thuyết chặt chẽ kèm thực nghiệm số (2)</td>
+<td>Rất cao (hàng nghìn lượt) (2)</td>
+<td>2011 (1)</td>
+<td><strong>9</strong></td>
+<td><strong>Rất cao</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Strang (2016)</td>
+<td>Sách chuyên khảo</td>
+<td>G. Strang, giáo sư MIT (2)</td>
+<td>Wellesley-Cambridge Press; NXB sách toán (2)</td>
+<td>Giáo trình có chứng minh và ví dụ (1)</td>
+<td>Rất cao; dùng làm giáo trình (2)</td>
+<td>2016; ấn bản 5 (2)</td>
+<td><strong>9</strong></td>
+<td><strong>Rất cao</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Jolliffe (2002)</td>
+<td>Sách chuyên khảo</td>
+<td>I.T. Jolliffe; chuyên gia hàng đầu về PCA (2)</td>
+<td>Springer (2)</td>
+<td>Chuyên khảo toàn diện, nhiều ví dụ (2)</td>
+<td>Rất cao (2)</td>
+<td>2002; ấn bản 2 (0)</td>
+<td><strong>8</strong></td>
+<td><strong>Cao</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Deerwester và cộng sự (1990)</td>
+<td>Bài báo (tạp chí JASIS)</td>
+<td>Deerwester, Dumais, Furnas, Landauer, Harshman; nhóm đề xuất LSA (2)</td>
+<td>Wiley; JASIS, bình duyệt (2)</td>
+<td>Mô hình SVD kèm thực nghiệm truy hồi thông tin (2)</td>
+<td>Rất cao (2)</td>
+<td>1990; tài liệu nền tảng (0)</td>
+<td><strong>8</strong></td>
+<td><strong>Cao</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Eckart và Young (1936)</td>
+<td>Bài báo (tạp chí Psychometrika)</td>
+<td>Eckart, Young; công trình nền tảng về xấp xỉ hạng thấp (2)</td>
+<td>Psychometrika; Psychometric Society (2)</td>
+<td>Chứng minh toán học (định lý Eckart–Young) (2)</td>
+<td>Rất cao; định lý kinh điển (2)</td>
+<td>1936; nền tảng lịch sử (0)</td>
+<td><strong>8</strong></td>
+<td><strong>Cao</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Abdi và Williams (2010)</td>
+<td>Bài báo (Google Scholar)</td>
+<td>Abdi, Williams (ĐH Texas tại Dallas) (2)</td>
+<td>Wiley; WIREs Computational Statistics, bình duyệt (2)</td>
+<td>Bài hướng dẫn/tổng quan, ít đóng góp gốc (1)</td>
+<td>Rất cao (hàng nghìn lượt) (2)</td>
+<td>2010 (1)</td>
+<td><strong>8</strong></td>
+<td><strong>Cao</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Koren, Bell và Volinsky (2009)</td>
+<td>Bài báo (Google Scholar)</td>
+<td>Nhóm nghiên cứu tham gia Netflix Prize (AT&amp;T Labs, Yahoo Research) (2)</td>
+<td>IEEE Computer Society; tạp chí Computer (2)</td>
+<td>Tổng quan kỹ thuật, minh họa trên dữ liệu Netflix (1)</td>
+<td>Rất cao (hàng nghìn lượt) (2)</td>
+<td>2009 (1)</td>
+<td><strong>8</strong></td>
+<td><strong>Cao</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Deisenroth, Faisal và Ong (2020)</td>
+<td>Sách chuyên khảo (mở)</td>
+<td>Nhóm tác giả học thuật (Imperial College London và cộng sự) (2)</td>
+<td>Cambridge University Press (2)</td>
+<td>Giáo trình toán cho học máy, có chứng minh (1)</td>
+<td>Trung bình – cao; sách mới (1)</td>
+<td>2020 (2)</td>
+<td><strong>8</strong></td>
+<td><strong>Cao</strong></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Strang (2010), MIT OpenCourseWare 18.06</td>
+<td>Nguồn mở (bài giảng)</td>
+<td>G. Strang, giáo sư MIT (2)</td>
+<td>MIT OpenCourseWare (2)</td>
+<td>Bài giảng, không phải nghiên cứu gốc (1)</td>
+<td>Dùng rộng rãi; không có chỉ số trích dẫn (1)</td>
+<td>2010 (1)</td>
+<td><strong>7</strong></td>
+<td><strong>Cao</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td>scikit-learn developers (không rõ năm)</td>
+<td>Nguồn mở (tài liệu kỹ thuật)</td>
+<td>Nhóm phát triển mã nguồn mở (1)</td>
+<td>Dự án scikit-learn; tài liệu chính thức (1)</td>
+<td>Mô tả thuật toán và ví dụ, có dẫn bài báo gốc (1)</td>
+<td>Có dẫn nguồn gốc thuật toán; không có chỉ số trích dẫn (1)</td>
+<td>Cập nhật theo từng phiên bản (2)</td>
+<td><strong>6</strong></td>
+<td><strong>Trung bình</strong></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Shlens (2014)</td>
+<td>Nguồn mở (arXiv)</td>
+<td>J. Shlens (Google Research), tác giả cá nhân (1)</td>
+<td>arXiv; kho bản thảo, không bình duyệt (1)</td>
+<td>Hướng dẫn trực quan, không có thực nghiệm (1)</td>
+<td>Dùng khá phổ biến trong giảng dạy (1)</td>
+<td>2014 (1)</td>
+<td><strong>5</strong></td>
+<td><strong>Trung bình</strong></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Wikipedia (không rõ năm): Principal component analysis</td>
+<td>Nguồn mở (bách khoa mở)</td>
+<td>Nhiều biên tập viên, không rõ chuyên môn (0)</td>
+<td>Wikimedia Foundation; nội dung mở (1)</td>
+<td>Tổng hợp, không có phương pháp nghiên cứu (0)</td>
+<td>Có chú thích nhưng chất lượng không đồng đều (1)</td>
+<td>Cập nhật liên tục (2)</td>
+<td><strong>4</strong></td>
+<td><strong>Thấp</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Danh mục tài liệu tham khảo (định dạng Harvard)</p>
+<p>Abdi, H. and Williams, L.J. (2010) 'Principal component analysis', <em>WIREs Computational Statistics</em>, 2(4), pp. 433–459. doi: 10.1002/wics.101.</p>
+<p>Deerwester, S., Dumais, S.T., Furnas, G.W., Landauer, T.K. and Harshman, R. (1990) 'Indexing by latent semantic analysis', <em>Journal of the American Society for Information Science</em>, 41(6), pp. 391–407.</p>
+<p>Deisenroth, M.P., Faisal, A.A. and Ong, C.S. (2020) <em>Mathematics for machine learning</em>. Cambridge: Cambridge University Press. Available at: https://mml-book.com (Accessed: 22 October 2026).</p>
+<p>Eckart, C. and Young, G. (1936) 'The approximation of one matrix by another of lower rank', <em>Psychometrika</em>, 1(3), pp. 211–218. doi: 10.1007/BF02288367.</p>
+<p>Golub, G.H. and Van Loan, C.F. (2013) <em>Matrix computations</em>. 4th edn. Baltimore: Johns Hopkins University Press.</p>
+<p>Halko, N., Martinsson, P.G. and Tropp, J.A. (2011) 'Finding structure with randomness: probabilistic algorithms for constructing approximate matrix decompositions', <em>SIAM Review</em>, 53(2), pp. 217–288. doi: 10.1137/090771806.</p>
+<p>Jolliffe, I.T. (2002) <em>Principal component analysis</em>. 2nd edn. New York: Springer.</p>
+<p>Jolliffe, I.T. and Cadima, J. (2016) 'Principal component analysis: a review and recent developments', <em>Philosophical Transactions of the Royal Society A</em>, 374(2065), 20150202. doi: 10.1098/rsta.2015.0202.</p>
+<p>Koren, Y., Bell, R. and Volinsky, C. (2009) 'Matrix factorization techniques for recommender systems', <em>Computer</em>, 42(8), pp. 30–37. doi: 10.1109/MC.2009.263.</p>
+<p>scikit-learn developers (no date) 'Decomposing signals in components (matrix factorization problems)', <em>scikit-learn documentation</em>. Available at: https://scikit-learn.org/stable/modules/decomposition.html (Accessed: 22 October 2026).</p>
+<p>Shlens, J. (2014) 'A tutorial on principal component analysis', <em>arXiv preprint</em> arXiv:1404.1100. Available at: https://arxiv.org/abs/1404.1100 (Accessed: 22 October 2026).</p>
+<p>Strang, G. (2010) <em>18.06 Linear algebra, Spring 2010</em>. Massachusetts Institute of Technology: MIT OpenCourseWare. Available at: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/ (Accessed: 22 October 2026).</p>
+<p>Strang, G. (2016) <em>Introduction to linear algebra</em>. 5th edn. Wellesley, MA: Wellesley-Cambridge Press.</p>
+<p>Wikipedia (no date) 'Principal component analysis'. Available at: https://en.wikipedia.org/wiki/Principal_component_analysis (Accessed: 22 October 2026).</p>
+</template>
+<template id="rp3"><p><strong>BÁO CÁO THỰC HÀNH VIẾT PROMPT HIỆU QUẢ CHO MÔ HÌNH NGÔN NGỮ LỚN</strong></p>
+<p>Chủ đề: Xây dựng, thử nghiệm và so sánh các phiên bản prompt cho ba tác vụ học tập (ChatGPT và Gemini)</p>
+<p>Sinh viên thực hiện: Nguyễn Đình Nghĩa – MSV: 26002820 – HUS</p>
+<h2>I. Mở đầu</h2>
+<p>Chất lượng câu trả lời của mô hình ngôn ngữ lớn (LLM) phụ thuộc nhiều vào cách đặt yêu cầu. Báo cáo trình bày quá trình em chọn 3 tác vụ học tập, viết 3 phiên bản prompt cho mỗi tác vụ (tổng cộng 9 prompt), thử nghiệm trên ChatGPT và chạy lại các prompt nâng cao trên Gemini để đối chiếu, sau đó phân tích nguyên nhân khác biệt và rút ra nguyên tắc viết prompt. Nội dung đầy đủ của 9 prompt ở Phụ lục A; ảnh chụp màn hình các bước thực hiện (Hình 1–10) ở Phụ lục B.</p>
+<h2>II. Lựa chọn và phân tích tác vụ học tập</h2>
+<p>Em chọn đủ 3 tác vụ phổ biến nêu trong đề. Mỗi tác vụ có mục đích và rủi ro riêng nên đòi hỏi prompt khác nhau (Bảng 1).</p>
+<p><em>Bảng 1: Ba tác vụ học tập và điều prompt cần kiểm soát</em></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Tác vụ</strong></th>
+<th><strong>Mục đích học tập</strong></th>
+<th><strong>Dữ liệu dùng để thử</strong></th>
+<th><strong>Điều prompt cần kiểm soát</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Tóm tắt tài liệu</strong></td>
+<td>Nắm nhanh ý chính trước khi đọc kỹ</td>
+<td>Đoạn văn khoảng 208 từ giải thích vì sao cần Eject trước khi rút USB (Phụ lục A.1)</td>
+<td>Trung thành với văn bản (không thêm ý, không đổi mức độ chắc chắn), giới hạn độ dài, tách ý chính và ý phụ</td>
+</tr>
+<tr>
+<td><strong>2. Giải thích khái niệm phức tạp</strong></td>
+<td>Hiểu khái niệm trừu tượng mà bài giảng nói nhanh</td>
+<td>Khái niệm “ánh xạ tuyến tính” (Đại số tuyến tính)</td>
+<td>Đúng trình độ người học, đi từ trực giác đến định nghĩa, có ví dụ và phản ví dụ, độ dài vừa phải</td>
+</tr>
+<tr>
+<td><strong>3. Tạo bộ câu hỏi ôn tập</strong></td>
+<td>Tự kiểm tra sau khi học</td>
+<td>Chủ đề nhân, ảnh của ánh xạ tuyến tính và định lý số chiều</td>
+<td>Số lượng, dạng và mức độ câu hỏi; đáp án đúng; đáp án nhiễu hợp lý</td>
+</tr>
+</tbody>
+</table>
+<p>Tác vụ 1 bị ràng buộc bởi văn bản nguồn nên rủi ro chính là AI thêm hoặc bóp méo thông tin. Tác vụ 2 và 3 phải tự sinh nội dung nên rủi ro chính là sai kiến thức hoặc lệch trình độ người học.</p>
+<h2>III. Xây dựng ba phiên bản prompt</h2>
+<p>Với mỗi tác vụ, em viết 3 mức prompt nâng dần theo cùng một logic (Bảng 2), để khác biệt của kết quả có thể quy về khác biệt của prompt.</p>
+<p><em>Bảng 2: Ba mức prompt (ví dụ ở tác vụ 2)</em></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Phiên bản</strong></th>
+<th><strong>Cách xây dựng</strong></th>
+<th><strong>Ví dụ (rút gọn)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cơ bản</strong></td>
+<td>Một câu lệnh ngắn; không nêu người đọc, định dạng, độ dài</td>
+<td>“Giải thích ánh xạ tuyến tính là gì.”</td>
+</tr>
+<tr>
+<td><strong>Cải tiến</strong></td>
+<td>Thêm đối tượng người đọc, cấu trúc đánh số 4 phần, giới hạn độ dài, ngôn ngữ</td>
+<td>“…cho sinh viên năm nhất… 1. Định nghĩa 2. Ý nghĩa trực quan 3. Hai ví dụ 4. Hai lỗi sai… tối đa 300 từ.”</td>
+</tr>
+<tr>
+<td><strong>Nâng cao</strong></td>
+<td>Kết hợp role prompting, chain-of-thought, few-shot và bước tự kiểm tra</td>
+<td>“Bạn là giảng viên đại số tuyến tính… Bước 1–5… dùng đúng khuôn của ví dụ ‘độc lập tuyến tính’… đặt 2 câu hỏi kiểm tra.”</td>
+</tr>
+</tbody>
+</table>
+<p>Ở tác vụ 1, prompt nâng cao dùng vai trò trợ lý học thuật, 5 bước (chủ đề, lập luận, kết luận, tóm tắt, tự kiểm tra bám nguồn) và một ví dụ mẫu về quang hợp. Ở tác vụ 3, prompt nâng cao dùng vai trò giảng viên ra đề, phân bổ mức Bloom (3-3-2), yêu cầu đáp án nhiễu dựa trên lỗi sai phổ biến, tự giải trước khi đưa đáp án và một câu mẫu.</p>
+<h2>IV. Thử nghiệm và so sánh kết quả</h2>
+<p>Em chạy cả 9 prompt trên ChatGPT, mỗi prompt trong một cuộc trò chuyện mới và chạy một lần; ba prompt nâng cao (1C, 2C, 3C) được chạy thêm trên Gemini. Tác vụ 1 dùng chung một đoạn nguồn. Kết quả tác vụ 3 quá dài nên nộp bằng tệp Word kèm theo (Hình 10). Em chấm mỗi kết quả theo thang 1–5 cho 5 tiêu chí: chính xác (đối chiếu với nguồn, tính lại các bài toán), đầy đủ, đúng cấu trúc yêu cầu, độ dài phù hợp và dễ hiểu (Bảng 3).</p>
+<p><em>Bảng 3: Điểm tự chấm của các kết quả (thang 1–5 cho mỗi tiêu chí, tối đa 25)</em></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Prompt</strong></th>
+<th><strong>Chính xác</strong></th>
+<th><strong>Đầy đủ</strong></th>
+<th><strong>Cấu trúc</strong></th>
+<th><strong>Độ dài</strong></th>
+<th><strong>Dễ hiểu</strong></th>
+<th><strong>Tổng</strong></th>
+<th><strong>Nhận xét chính</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1A – Cơ bản</td>
+<td>5</td>
+<td>2</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td><strong>17</strong></td>
+<td>Ngắn, đúng nhưng bỏ cơ chế bộ nhớ đệm; không tách ý chính và ý phụ</td>
+</tr>
+<tr>
+<td>1B – Cải tiến</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>3</td>
+<td>5</td>
+<td><strong>22</strong></td>
+<td>Đúng khuôn yêu cầu; khoảng 160 từ, vượt nhẹ giới hạn 150</td>
+</tr>
+<tr>
+<td>1C – Nâng cao (ChatGPT)</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td><strong>21</strong></td>
+<td>5 bước rõ; tóm tắt cuối 132 từ, giữ nguyên “có thể”; bỏ khuôn mẫu của ví dụ</td>
+</tr>
+<tr>
+<td>1C – Nâng cao (Gemini)</td>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td><strong>20</strong></td>
+<td>Đổi “có thể bị hỏng” thành “sẽ làm hỏng”; tự báo 141 từ, đếm được 146</td>
+</tr>
+<tr>
+<td>2A – Cơ bản</td>
+<td>5</td>
+<td>5</td>
+<td>3</td>
+<td>1</td>
+<td>3</td>
+<td><strong>17</strong></td>
+<td>Đúng và đủ nhưng dài 4 màn hình, không hướng tới người đọc cụ thể</td>
+</tr>
+<tr>
+<td>2B – Cải tiến</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td><strong>23</strong></td>
+<td>Đúng 4 mục, gọn; ví dụ tuyến tính chưa tính bằng số</td>
+</tr>
+<tr>
+<td>2C – Nâng cao (ChatGPT)</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td><strong>23</strong></td>
+<td>Ví dụ tính từng dòng, 2 câu hỏi kiểm tra; một công thức hiển thị thô</td>
+</tr>
+<tr>
+<td>2C – Nâng cao (Gemini)</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+<td><strong>24</strong></td>
+<td>Nối với ánh xạ affine ở phổ thông; câu hỏi kiểm tra sâu</td>
+</tr>
+<tr>
+<td>3A – Cơ bản</td>
+<td>5</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+<td><strong>14</strong></td>
+<td>23 mục, đánh số lại giữa các phần; chỉ có đáp án trắc nghiệm</td>
+</tr>
+<tr>
+<td>3B – Cải tiến</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+<td><strong>23</strong></td>
+<td>Đúng 4–2–2, từ dễ đến khó, có lời giải; chưa phân tích đáp án nhiễu</td>
+</tr>
+<tr>
+<td>3C – Nâng cao (ChatGPT)</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>3</td>
+<td>4</td>
+<td><strong>22</strong></td>
+<td>Gắn mức Bloom, phân tích lỗi sai, có bảng đáp án; Câu 1 gần như chép câu mẫu</td>
+</tr>
+<tr>
+<td>3C – Nâng cao (Gemini)</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+<td>5</td>
+<td><strong>20</strong></td>
+<td>8 câu trắc nghiệm, giải thích từng đáp án nhiễu; không có tự luận hay bảng tổng hợp</td>
+</tr>
+<tr>
+<td colspan="8"><strong>Trung bình theo mức:</strong> Cơ bản 16,0 • Cải tiến 22,7 • Nâng cao 22,0 (ChatGPT) và 21,3 (Gemini)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tác vụ 1 (Hình 1–5).</strong> Prompt cơ bản cho đoạn 61 từ, đúng nhưng chung chung. Prompt cải tiến cho đúng khuôn “ý chính – ý quan trọng – thuật ngữ” nhưng tổng cộng khoảng 160 từ (đếm theo khoảng trắng như Word), vượt nhẹ giới hạn 150 từ. Hai bản nâng cao đều hiển thị 5 bước và giữ bản tóm tắt dưới 150 từ (132 từ ở ChatGPT, 146 từ ở Gemini), nhưng cả hai bỏ qua khuôn mẫu của ví dụ và bước tự kiểm tra mang tính hình thức: Gemini kết luận “không cần chỉnh sửa” dù đã viết “sẽ làm hỏng hệ thống tệp” trong khi nguồn chỉ nói hệ thống tệp “có thể bị hỏng”.</p>
+<p><strong>Tác vụ 2 (Hình 6–9).</strong> Bản 2A đúng và đầy đủ (kể cả lưu ý T(0) = 0 chỉ là điều kiện cần) nhưng dài 4 màn hình. Bản 2B gọn, đúng 4 mục yêu cầu, tuy nhiên ví dụ ánh xạ tuyến tính chỉ được khẳng định chứ chưa tính bằng số. Hai bản 2C đều theo khuôn mẫu, có ví dụ tính cụ thể và 2 câu hỏi kiểm tra; ChatGPT hiển thị lệch một công thức (hiện nguyên ký hiệu \[ \]), còn Gemini nối với kiến thức phổ thông bằng ánh xạ affine (y = ax + b với b ≠ 0) và đặt câu hỏi đòi hỏi trực giác hình học (phép quay 90°).</p>
+<p><strong>Tác vụ 3 (Hình 10).</strong> Bản 3A có 23 mục trải trên 4 trang, đánh số lại giữa các phần và chỉ có đáp án cho 5 câu trắc nghiệm. Bản 3B đúng 4 trắc nghiệm, 2 tự luận, 2 tính toán, xếp từ dễ đến khó, kèm lời giải ngắn. Bản 3C của ChatGPT (6 trang) gắn mức Bloom, giải thích từng đáp án nhiễu, có lời giải từng bước và bảng đáp án, nhưng Câu 1 gần như chép lại câu mẫu. Bản 3C của Gemini (5 trang) gồm 8 câu trắc nghiệm, giải thích kỹ từng phương án sai (chẳng hạn nhầm không gian cột với không gian hàng) nhưng không có tự luận hay bảng tổng hợp. Các đáp án số của 3A (phần trắc nghiệm), 3B và hai bản 3C đều đã được tính lại và đúng.</p>
+<h2>V. Phân tích: vì sao một số prompt hiệu quả hơn</h2>
+<ol type="1">
+<li><p><strong>Ràng buộc đầu ra tạo khoảng cách lớn nhất giữa prompt cơ bản và cải tiến</strong> (điểm trung bình từ 16,0 lên 22,7). Prompt cơ bản để AI tự đoán người đọc, độ dài và cấu trúc nên kết quả hoặc chung chung (1A) hoặc tràn lan (2A, 3A). Khi prompt nêu đối tượng, cấu trúc đánh số, giới hạn độ dài và số lượng câu (1B, 2B, 3B), không gian trả lời thu hẹp và kết quả khớp yêu cầu gần như từng mục.</p></li>
+<li><p><strong>Prompt nâng cao hiệu quả theo từng kỹ thuật chứ không cộng dồn.</strong> Điểm trung bình của prompt nâng cao xấp xỉ prompt cải tiến vì bị trừ điểm độ dài và vài lỗi định dạng, nhưng nội dung sâu hơn ở tác vụ cần lập luận: yêu cầu tự giải trước khi đưa đáp án và nêu lỗi sai cho từng đáp án nhiễu (3C) biến bộ câu hỏi thành công cụ chẩn đoán; yêu cầu “làm từng dòng” (2C) cho ví dụ kiểm chứng được. Ngược lại, ở tác vụ 1 chain-of-thought chủ yếu làm phản hồi dài hơn mà bản tóm tắt cuối không hơn 1B bao nhiêu.</p></li>
+<li><p><strong>Few-shot cố định khuôn mẫu mạnh nhưng có hai rủi ro.</strong> Ở 2C và 3C, cả hai AI bám khuôn mẫu của ví dụ. Rủi ro thứ nhất là sao chép: Câu 1 của 3C (ChatGPT) gần như trùng câu mẫu. Rủi ro thứ hai là chỉ dẫn mâu thuẫn: ở 1C, ví dụ mẫu có dạng gạch đầu dòng còn chỉ dẫn lại yêu cầu viết bản tóm tắt ở bước 4, nên cả hai AI chọn làm theo các bước và bỏ khuôn mẫu.</p></li>
+<li><p><strong>Role prompting chủ yếu đổi trọng tâm và giọng điệu.</strong> Vai “giảng viên… từ trực giác đến hình thức” cùng chỉ dẫn “nêu trực giác” khiến cả hai AI mở đầu bằng ý nghĩa hình học, thứ gần như vắng ở 2A. Nhưng vai trò không thay được yêu cầu cụ thể: dù prompt đã yêu cầu chỉ dùng thông tin trong văn bản, Gemini vẫn viết “sẽ làm hỏng” thay vì “có thể bị hỏng”.</p></li>
+<li><p><strong>Bước tự kiểm tra của AI không thay được việc kiểm tra của người dùng.</strong> Cả hai bản 1C tự kết luận “không cần sửa”; lỗi mức độ chắc chắn của Gemini và con số 141 từ tự báo (đếm được 146) cho thấy AI tự đánh giá còn lạc quan.</p></li>
+</ol>
+<p><strong>Hạn chế:</strong> mỗi prompt chỉ chạy một lần; đoạn nguồn tác vụ 1 ngắn và gần bài giải thích phổ thông hơn bài báo học thuật; điểm do em tự chấm. Chênh lệch nhỏ (1–2 điểm) chỉ mang tính gợi ý.</p>
+<h2>VI. Nguyên tắc và mẹo viết prompt hiệu quả</h2>
+<ol type="1">
+<li><p><strong>Nêu người đọc và mục đích:</strong> “cho sinh viên năm nhất…” giúp 2B đúng trình độ, trong khi 2A không hướng tới ai.</p></li>
+<li><p><strong>Chỉ định cấu trúc và số lượng:</strong> đánh số các phần, nêu số câu và dạng câu hỏi (3B đúng 4–2–2; 3A thành 23 mục).</p></li>
+<li><p><strong>Đặt giới hạn định lượng rồi tự đếm lại:</strong> AI có thể vượt hoặc báo sai (1B khoảng 160 từ; Gemini báo 141, thực tế 146).</p></li>
+<li><p><strong>Ràng buộc nguồn và mức độ chắc chắn:</strong> viết rõ “chỉ dùng thông tin có trong văn bản”, “giữ nguyên mức ‘có thể’”; nếu không, “có thể” dễ thành “sẽ”.</p></li>
+<li><p><strong>Chọn kỹ thuật theo nhu cầu:</strong> chain-of-thought khi cần suy luận hoặc tính toán, few-shot khi cần cố định khuôn mẫu (ví dụ khác chủ đề, không để chỉ dẫn mâu thuẫn nhau), role prompting để định hướng giọng điệu.</p></li>
+<li><p><strong>Luôn kiểm chứng đầu ra:</strong> tính lại bài toán, đối chiếu với nguồn; coi bước “tự kiểm tra” của AI chỉ là gợi ý.</p></li>
+</ol>
+<h2>VII. Kết luận</h2>
+<p>Qua bài thực hành, em thấy prompt tốt không nhất thiết dài mà phải nói rõ ai đọc, đọc để làm gì, trình bày thế nào và dài bao nhiêu. Phần lớn cải thiện đến từ prompt cải tiến; kỹ thuật nâng cao chỉ đáng dùng khi có lý do cụ thể (cần suy luận, cần khuôn mẫu cố định, cần AI tự giải để kiểm tra). Từ nay em sẽ bắt đầu bằng prompt có cấu trúc và luôn kiểm chứng đầu ra trước khi dùng để học.</p>
+<h2>PHỤ LỤC A. VĂN BẢN NGUỒN VÀ NỘI DUNG 9 PROMPT</h2>
+<h3>A.1. Văn bản nguồn dùng cho tác vụ 1 (khoảng 208 từ)</h3>
+<table>
+
+<thead>
+<tr>
+<th><p>Theo mình, việc Eject trước khi rút USB rất quan trọng vì nó đảm bảo mọi thao tác đọc/ghi dữ liệu đã hoàn tất. Khi sao chép tệp vào USB, hệ điều hành thường không ghi ngay lập tức mà lưu tạm dữ liệu trong bộ nhớ đệm (cache) để tăng tốc độ. Nếu rút USB đột ngột, phần dữ liệu còn trong bộ nhớ đệm có thể chưa được ghi xong, dẫn đến tệp bị thiếu, bị lỗi hoặc không mở được.</p>
+<p>Ngoài ra, nếu rút USB đúng lúc hệ thống đang cập nhật bảng quản lý tệp, hệ thống tệp của USB có thể bị hỏng. Khi đó, máy tính có thể báo lỗi yêu cầu định dạng lại ổ đĩa và người dùng có nguy cơ mất toàn bộ dữ liệu. Việc rút nóng liên tục cũng có thể ảnh hưởng đến độ bền của chính thiết bị.</p>
+<p>Thao tác Eject cũng cho phép Windows báo cho mình biết khi nào thiết bị không còn được chương trình nào sử dụng, tức là đã có thể rút an toàn. Vì vậy, dù chỉ mất vài giây, đây là thói quen nhỏ giúp bảo vệ dữ liệu quan trọng như bài tập, tài liệu học tập.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h3>A.2. Chín prompt đã dùng</h3>
+<p><strong>Prompt 1A – Cơ bản</strong></p>
+<table>
+
+<thead>
+<tr>
+<th><p>Tóm tắt đoạn văn sau:</p>
+<p>[Văn bản nguồn ở mục A.1]</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>Prompt 1B – Cải tiến</strong></p>
+<table>
+
+<thead>
+<tr>
+<th><p>Hãy tóm tắt văn bản học thuật dưới đây cho sinh viên đại học năm nhất.</p>
+<p>Yêu cầu:</p>
+<p>1. Nêu ý chính trong đúng 1 câu.</p>
+<p>2. Liệt kê 3–5 ý quan trọng dưới dạng gạch đầu dòng.</p>
+<p>3. Giải thích ngắn (1 câu) các thuật ngữ then chốt.</p>
+<p>4. Toàn bộ tóm tắt không quá 150 từ, viết bằng tiếng Việt, ngôn ngữ dễ hiểu.</p>
+<p>Văn bản:</p>
+<p>[Văn bản nguồn ở mục A.1]</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>Prompt 1C – Nâng cao (role + chain-of-thought + few-shot)</strong></p>
+<table>
+
+<thead>
+<tr>
+<th><p>Bạn là trợ lý học thuật có kinh nghiệm hướng dẫn sinh viên đại học đọc tài liệu.</p>
+<p>Hãy tóm tắt văn bản ở cuối tin nhắn theo từng bước, nêu ngắn gọn kết quả của mỗi bước:</p>
+<p>Bước 1 – Xác định chủ đề và luận điểm chính của tác giả.</p>
+<p>Bước 2 – Tìm các lập luận/bằng chứng hỗ trợ.</p>
+<p>Bước 3 – Xác định kết luận.</p>
+<p>Bước 4 – Viết bản tóm tắt cuối cùng (tối đa 150 từ), chỉ dùng thông tin có trong văn bản.</p>
+<p>Bước 5 – Tự kiểm tra: có ý nào không xuất hiện trong văn bản gốc không? Nếu có thì sửa lại.</p>
+<p>Ví dụ mẫu về định dạng đầu ra:</p>
+<p>Văn bản: “Quang hợp là quá trình thực vật chuyển năng lượng ánh sáng thành năng lượng hóa học, tạo ra glucose và oxy từ CO2 và nước. Quá trình diễn ra chủ yếu ở lá, trong lục lạp.”</p>
+<p>Tóm tắt mẫu:</p>
+<p>- Ý chính: Quang hợp biến ánh sáng thành năng lượng hóa học trong cây.</p>
+<p>- Ý quan trọng: (1) đầu vào là CO2 và nước; (2) đầu ra là glucose và oxy; (3) xảy ra ở lục lạp trong lá.</p>
+<p>- Thuật ngữ: Lục lạp – bào quan chứa chất diệp lục.</p>
+<p>Văn bản cần tóm tắt:</p>
+<p>[Văn bản nguồn ở mục A.1]</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>Prompt 2A – Cơ bản</strong></p>
+<table>
+
+<thead>
+<tr>
+<th>Giải thích ánh xạ tuyến tính là gì.</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>Prompt 2B – Cải tiến</strong></p>
+<table>
+
+<thead>
+<tr>
+<th><p>Hãy giải thích khái niệm “ánh xạ tuyến tính” cho sinh viên năm nhất ngành khoa học tự nhiên, chưa từng học đại số tuyến tính nâng cao.</p>
+<p>Cấu trúc câu trả lời:</p>
+<p>1. Định nghĩa chính xác (có ký hiệu toán học).</p>
+<p>2. Ý nghĩa trực quan bằng lời.</p>
+<p>3. Hai ví dụ: một ví dụ là ánh xạ tuyến tính, một phản ví dụ (không phải), kèm giải thích vì sao.</p>
+<p>4. Hai lỗi sai thường gặp của người mới học.</p>
+<p>Độ dài tối đa 300 từ, viết bằng tiếng Việt.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>Prompt 2C – Nâng cao (role + chain-of-thought + few-shot)</strong></p>
+<table>
+
+<thead>
+<tr>
+<th><p>Bạn là một giảng viên đại số tuyến tính giàu kinh nghiệm, nổi tiếng vì giải thích khái niệm trừu tượng từ trực giác đến hình thức.</p>
+<p>Hãy giải thích “ánh xạ tuyến tính” cho sinh viên năm nhất. Suy nghĩ từng bước:</p>
+<p>Bước 1 – Nêu trực giác: ánh xạ này “giữ” cấu trúc gì của không gian vectơ?</p>
+<p>Bước 2 – Phát biểu định nghĩa hình thức.</p>
+<p>Bước 3 – Đưa một ví dụ tính toán cụ thể (làm từng dòng) và một phản ví dụ.</p>
+<p>Bước 4 – Chỉ ra lỗi sai hay gặp.</p>
+<p>Bước 5 – Đặt 2 câu hỏi kiểm tra để sinh viên tự đánh giá đã hiểu chưa (chưa cần đáp án).</p>
+<p>Dùng đúng khuôn trình bày của ví dụ mẫu dưới đây (khái niệm “độc lập tuyến tính”):</p>
+<p>- Trực giác: Không vectơ nào là “thừa”, không biểu diễn được qua các vectơ còn lại.</p>
+<p>- Định nghĩa: a1v1 + ... + anvn = 0 chỉ khi mọi ai = 0.</p>
+<p>- Ví dụ / Phản ví dụ: (1,0), (0,1) độc lập; (1,2), (2,4) không độc lập vì (2,4) = 2·(1,2).</p>
+<p>- Lỗi hay gặp: nhầm “độc lập” với “vuông góc”.</p>
+<p>Độ dài tối đa 350 từ, viết bằng tiếng Việt.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>Prompt 3A – Cơ bản</strong></p>
+<table>
+
+<thead>
+<tr>
+<th>Tạo câu hỏi ôn tập về nhân và ảnh của ánh xạ tuyến tính.</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>Prompt 3B – Cải tiến</strong></p>
+<table>
+
+<thead>
+<tr>
+<th><p>Hãy tạo bộ 8 câu hỏi ôn tập cho chủ đề “Nhân (Ker), ảnh (Im) của ánh xạ tuyến tính và định lý số chiều” dành cho sinh viên năm nhất.</p>
+<p>Yêu cầu:</p>
+<p>- 4 câu trắc nghiệm (4 đáp án A–D), 2 câu tự luận ngắn, 2 bài tập tính toán.</p>
+<p>- Sắp xếp từ dễ đến khó.</p>
+<p>- Có đáp án và lời giải ngắn ở cuối bộ đề.</p>
+<p>- Viết bằng tiếng Việt.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>Prompt 3C – Nâng cao (role + Bloom + chain-of-thought + few-shot)</strong></p>
+<table>
+
+<thead>
+<tr>
+<th><p>Bạn là giảng viên đại số tuyến tính đang ra đề ôn tập giữa kỳ cho sinh viên năm nhất.</p>
+<p>Hãy tạo bộ 8 câu hỏi cho chủ đề “Nhân (Ker), ảnh (Im) của ánh xạ tuyến tính và định lý số chiều”, phân bổ theo thang Bloom: 3 câu nhớ, 3 câu hiểu, 2 câu vận dụng. Mỗi câu ghi rõ mức Bloom.</p>
+<p>Với mỗi câu trắc nghiệm, các đáp án sai phải dựa trên lỗi sai phổ biến của sinh viên, và ghi rõ mỗi đáp án sai tương ứng lỗi nào.</p>
+<p>Trước khi đưa đáp án, hãy tự giải từng câu theo từng bước để kiểm tra đáp án đúng. Nếu phát hiện câu hỏi mơ hồ hoặc đáp án sai thì sửa lại rồi mới trình bày.</p>
+<p>Dùng đúng khuôn của câu mẫu sau:</p>
+<p>Câu 1 [Nhớ]: Nhân của ánh xạ tuyến tính f: V → W là tập nào?</p>
+<p>A. {f(v) : v ∈ V} B. {v ∈ V : f(v) = 0} C. {w ∈ W : w = 0} D. {v ∈ V : v = 0}</p>
+<p>Đáp án: B. Giải thích: Ker f gồm các vectơ của V bị f đưa về 0.</p>
+<p>Lỗi sai gợi ý: A là định nghĩa của ảnh Im f; C và D nhầm vì không xét ánh xạ f.</p>
+<p>Viết bằng tiếng Việt, đáp án và lời giải để ở cuối.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h2>PHỤ LỤC B. ẢNH CHỤP MÀN HÌNH CÁC BƯỚC THỰC HIỆN</h2>
+<p>Các ảnh dưới đây chụp lại prompt đã gửi và kết quả nhận được. Kết quả tác vụ 3 xem ở các tệp Word kèm theo (Hình 10).</p>
+<h3>B.1. Tác vụ 1: Tóm tắt tài liệu</h3>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-3534b3d0.jpg"></p>
+<p><em>Hình 1: ChatGPT – prompt 1A (cơ bản) và kết quả</em></p>
+<table>
+
+<thead>
+<tr>
+<th><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-741fa203.jpg"></th>
+<th><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-14880cd4.jpg"></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><em>Hình 2: ChatGPT – prompt 1B (trái) và prompt 1C (phải) đã gửi đi</em></p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-2aecf221.jpg"></p>
+<p><em>Hình 3: ChatGPT – kết quả của prompt 1B (cải tiến)</em></p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-d4e1aaee.jpg"></p>
+<p><em>Hình 4: ChatGPT – kết quả của prompt 1C (nâng cao): hiển thị 5 bước</em></p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-05e06769.jpg"></p>
+<p><em>Hình 5: Gemini – kết quả của prompt 1C (nâng cao)</em></p>
+<h3>B.2. Tác vụ 2: Giải thích khái niệm “ánh xạ tuyến tính”</h3>
+<table>
+
+<thead>
+<tr>
+<th><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-72f1e577.jpg"></th>
+<th><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-d89fc0d4.jpg"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-36c3a0bf.jpg"></td>
+<td><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-e755c900.jpg"></td>
+</tr>
+</tbody>
+</table>
+<p><em>Hình 6: ChatGPT – kết quả của prompt 2A (cơ bản), gồm 4 màn hình liên tiếp</em></p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-e77b382f.jpg"></p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-ee27f34a.jpg"></p>
+<p><em>Hình 7: ChatGPT – prompt 2B (cải tiến) và kết quả (2 màn hình)</em></p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-a076027f.jpg"></p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-29f34bc6.jpg"></p>
+<p><em>Hình 8: ChatGPT – prompt 2C (nâng cao) và kết quả; công thức đầu tiên trong mục “Định nghĩa” hiển thị thô</em></p>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-c8bac6c1.jpg"></p>
+<p><em>Hình 9: Gemini – kết quả của prompt 2C (nâng cao)</em></p>
+<h3>B.3. Tác vụ 3: Bộ câu hỏi ôn tập (kết quả nộp bằng tệp Word)</h3>
+<table>
+
+<thead>
+<tr>
+<th><p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-75888a3b.jpg"></p>
+<p><em>ChatGPT – 3A (4 trang)</em></p></th>
+<th><p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-a2f0b289.jpg"></p>
+<p><em>ChatGPT – 3B (4 trang)</em></p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-4cd06b9e.jpg"></p>
+<p><em>ChatGPT – 3C (6 trang)</em></p></td>
+<td><p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-47bb87da.jpg"></p>
+<p><em>Gemini – 3C (5 trang)</em></p></td>
+</tr>
+</tbody>
+</table>
+<p><em>Hình 10: Trang đầu của 4 tệp Word kết quả tác vụ 3 (số trang theo bản chuyển sang PDF)</em></p>
+</template>
+<template id="rp4"><p><strong>HỌC PHẦN: NHẬP MÔN CÔNG NGHỆ SỐ VÀ ỨNG DỤNG TRÍ TUỆ NHÂN TẠO</strong></p>
+<p><strong>HỒ SƠ LÀM VIỆC NHÓM</strong></p>
+<p><strong>Tên nhóm: Nhóm 39</strong></p>
+<p><strong>Mã lớp: VNU1001_QHT_14</strong></p>
+<p><strong>I. THÔNG TIN CHUNG VÀ PHÂN CÔNG</strong></p>
+<p><strong>1. Danh sách thành viên nhóm</strong></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>STT</strong></th>
+<th><strong>Mã sinh viên</strong></th>
+<th><strong>Họ và tên</strong></th>
+<th><strong>Vai trò</strong></th>
+<th><strong>Ghi chú</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>26002820</td>
+<td>Nguyễn Đình Nghĩa</td>
+<td>Trưởng nhóm</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>25002531</td>
+<td>Bùi Công Vinh</td>
+<td>Thư ký</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>22001164</td>
+<td>Dương Hải Yến</td>
+<td>Thành viên</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>25001695</td>
+<td>Trần Danh Vũ</td>
+<td>Thành viên</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>25002530</td>
+<td>Hoàng Quốc Việt</td>
+<td>Thành viên</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>21000868</td>
+<td>Nguyễn Đình Thống</td>
+<td>Thành viên</td>
+<td>Thực hiện làm bài ở Nhóm 39 QHX2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. Phân công nhiệm vụ</strong></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Tên công việc</strong></th>
+<th><strong>Mô tả công việc</strong></th>
+<th><strong>Người thực hiện</strong></th>
+<th><strong>Thời hạn hoàn thành</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lên ý tưởng và chọn lĩnh vực</td>
+<td>Họp nhóm để thống nhất đề tài, nghiên cứu và chọn lọc những ứng dụng tiêu biểu của AI trong “Ngoại ngữ và Giáo dục”</td>
+<td>Cả nhóm (Nhóm trưởng điều phối)</td>
+<td>22/11/2026</td>
+</tr>
+<tr>
+<td>Nghiên cứu và viết kịch bản cho phần 1</td>
+<td>Kịch bản của phần 1 bao gồm: giới thiệu nhóm, lĩnh vực đã chọn và đi sâu vào phân tích các ứng dụng AI/Công nghệ số đã được thống nhất trước đó.</td>
+<td><p>Nguyễn Đình Nghĩa</p>
+<p>Bùi Công Vinh</p></td>
+<td>23/11/2026</td>
+</tr>
+<tr>
+<td>Nghiên cứu và viết kịch bản cho phần 2</td>
+<td>Kịch bản của phần 2 bao gồm: phân tích lợi ích, thách thức, kết luận và định hướng tương lai. Đồng thời cần tìm số liệu làm Infographic.</td>
+<td><p>Nguyễn Đình Nghĩa</p>
+<p>Bùi Công Vinh</p></td>
+<td>25/11/2026</td>
+</tr>
+<tr>
+<td>Thu thập dữ liệu, dựng video và thiết kế Infographic</td>
+<td>Thu thập dữ liệu và tìm hiểu về những ứng dụng đã thống nhất nhằm thiết kế các infographic, dựng những video demo phục vụ cho thuyết trình.</td>
+<td><p>Dương Hải Yến</p>
+<p>Trần Danh Vũ</p></td>
+<td>29/11/2026</td>
+</tr>
+<tr>
+<td>Dựng video và hậu kỳ</td>
+<td>Thu thập video từ các bạn. Cắt ghép, chèn hiệu ứng, thêm phụ đề, chèn infographic/hình ảnh minh họa. Xử lý tạp âm. Đăng lên YouTube ở chế độ công khai.</td>
+<td><p>Hoàng Quốc Việt</p>
+<p>Bùi Công Vinh</p></td>
+<td>04/12/2026</td>
+</tr>
+<tr>
+<td>Viết báo cáo và tổng hợp</td>
+<td>Soạn báo cáo mô tả quá trình làm việc, công việc từng thành viên và các công cụ đã sử dụng. đồng thời theo dõi tiến độ và nhận xét chất lượng làm việc các thành viên.</td>
+<td>Nguyễn Đình Nghĩa</td>
+<td>05/12/2026</td>
+</tr>
+<tr>
+<td>Kiểm duyệt cuối cùng</td>
+<td>Xem lại toàn bộ video và báo cáo đồng thời đối chiếu với yêu cầu để kiểm soát nội dung và chất lượng trước khi nộp.</td>
+<td>Nguyễn Đình Nghĩa</td>
+<td>06/12/2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>II. NHẬT KÍ HOẠT ĐỘNG</strong></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Buổi làm việc</strong></th>
+<th><strong>Mục tiêu/Nội dung chính của buổi làm việc</strong></th>
+<th><strong>Ý kiến thảo luận của các thành viên</strong></th>
+<th><strong>Kết luận/Nhiệm vụ tiếp theo</strong></th>
+<th><strong>Thành viên tham gia</strong></th>
+<th><strong>Thành viên vắng mặt</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p>Buổi 1 ngày 22/11</p>
+<p>Hình thức: trực tuyến qua Google Meet</p>
+<p>Bắt đầu: 19h00</p>
+<p>Kết thúc: 21h00</p></td>
+<td>Đọc đề bài và barem; thống nhất lĩnh vực chuyên ngành; thống nhất cách họp và liên lạc trực tuyến.</td>
+<td>Vấn đề cần chốt: chọn lĩnh vực nào; họp bằng công cụ nào, vào giờ nào.</td>
+<td>Chọn lĩnh vực Ngoại ngữ và Giáo dục. Mọi người đọc kỹ đề bài và barem trước buổi sau.</td>
+<td>Nguyễn Đình Nghĩa; Bùi Công Vinh; Dương Hải Yến; Trần Danh Vũ; Hoàng Quốc Việt</td>
+<td></td>
+</tr>
+<tr>
+<td><p>Buổi 2 ngày 23/11</p>
+<p>Hình thức: trực tuyến qua Google Meet</p>
+<p>Bắt đầu: 19h00</p>
+<p>Kết thúc: 21h00</p></td>
+<td>Thống nhất 3 ứng dụng AI sẽ trình bày và nguồn số liệu về Việt Nam.</td>
+<td>Vấn đề cần chốt: chọn ứng dụng nào; nguồn nào đủ tin cậy.</td>
+<td>Chọn 3 ứng dụng: luyện nói và phát âm; phản hồi bài viết; hỗ trợ giáo viên soạn bài, ra đề. Tổng hợp nghiên cứu vào một file chung của nhóm.</td>
+<td>Nguyễn Đình Nghĩa; Bùi Công Vinh; Dương Hải Yến; Trần Danh Vũ; Hoàng Quốc Việt</td>
+<td></td>
+</tr>
+<tr>
+<td><p>Buổi 3 ngày 25/11</p>
+<p>Hình thức: trực tuyến qua Google Meet</p>
+<p>Bắt đầu: 19h00</p>
+<p>Kết thúc: 21h00</p></td>
+<td>Chốt cấu trúc video 5–7 phút và phân công nghiên cứu, viết kịch bản.</td>
+<td>Vấn đề cần chốt: chia phần thế nào; hạn nộp từng phần.</td>
+<td>Nghĩa, Vinh: nghiên cứu và viết kịch bản phần 1 (hạn 24/11/2026) và phần 2 (hạn 26/11/2026).</td>
+<td>Nguyễn Đình Nghĩa; Bùi Công Vinh; Dương Hải Yến; Trần Danh Vũ; Hoàng Quốc Việt</td>
+<td></td>
+</tr>
+<tr>
+<td><p>Buổi 4 ngày 26/11</p>
+<p>Hình thức: trực tuyến qua Google Meet</p>
+<p>Bắt đầu: 19h00</p>
+<p>Kết thúc: 21h00</p></td>
+<td>Duyệt kịch bản; rút gọn lời thoại cho vừa 5–7 phút; chia giọng đọc và phần demo cho từng người.</td>
+<td>Vấn đề cần chốt: đọc thử đã vừa thời lượng chưa; ai đọc phần nào.</td>
+<td>Mỗi ứng dụng có đoạn bằng chứng và đoạn demo. Chạy thật các prompt và chụp màn hình kết quả.</td>
+<td>Nguyễn Đình Nghĩa; Bùi Công Vinh; Dương Hải Yến; Trần Danh Vũ; Hoàng Quốc Việt</td>
+<td></td>
+</tr>
+<tr>
+<td><p>Buổi 5 ngày 27/11</p>
+<p>Hình thức: trực tuyến qua Google Meet</p>
+<p>Bắt đầu: 19h00</p>
+<p>Kết thúc: 21h00</p></td>
+<td>Thu âm, quay màn hình demo, dựng video; kiểm tra chất lượng hình và âm thanh.</td>
+<td>Vấn đề cần chốt: chất lượng âm thanh; phụ đề; hiệu ứng chuyển cảnh; infographic.</td>
+<td>Mỗi người gửi file video và infographic vào thư mục chung; người dựng: Tổng hợp file giữa kỳ Nhóm 39</td>
+<td>Nguyễn Đình Nghĩa; Bùi Công Vinh; Dương Hải Yến; Trần Danh Vũ; Hoàng Quốc Việt</td>
+<td></td>
+</tr>
+<tr>
+<td><p>Buổi 6 ngày 30/11</p>
+<p>Hình thức: trực tuyến qua Google Meet</p>
+<p>Bắt đầu: 19h00</p>
+<p>Kết thúc: 21h00</p></td>
+<td>Xem lại video hoàn chỉnh; đăng lên YouTube chế độ công khai; hoàn thiện Hồ sơ làm việc nhóm.</td>
+<td>Vấn đề cần chốt: video còn lỗi gì; đã đủ điều kiện nộp chưa.</td>
+<td>Đăng video ở chế độ công khai, cả nhóm kiểm tra link; tổng hợp bảng tự đánh giá đóng góp.</td>
+<td>Nguyễn Đình Nghĩa; Bùi Công Vinh; Dương Hải Yến; Trần Danh Vũ; Hoàng Quốc Việt</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>III. CÔNG CỤ CÔNG NGHỆ SỐ &amp; AI ĐÃ SỬ DỤNG</strong></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Tên công cụ</strong></th>
+<th><strong>Mục đích sử dụng</strong></th>
+<th><strong>Cách thức triển khai</strong></th>
+<th><strong>Đánh giá hiệu quả</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude/ ChatGPT</td>
+<td>Nghiên cứu nội dung chính, tổng hợp nội dung mới nhất về ứng dụng của AI trong lĩnh vực “Ngoại ngữ và Giáo dục”</td>
+<td>Sử dụng các câu lệnh: "Hãy đóng vai chuyên gia giáo dục thiết kế kịch bản video về..."</td>
+<td>Tiết kiệm một khoản lớn thời gian chuẩn bị nội dung, đồng thời chọn lọc những ứng dụng rộng rãi nhất hiện nay.</td>
+</tr>
+<tr>
+<td>Google Workspace</td>
+<td>Đồng bộ dữ liệu giữa các thành viên, sử dụng những công cụ làm việc trực tuyến nhằm tối đa hóa hiệu suất làm việc trong quá trình tạo sản phẩm.</td>
+<td><p><strong>Google Meet:</strong> Họp nhóm trực tuyến 6 buổi (từ 22/11 đến 30/11), mỗi buổi 19h00–21h00; chia sẻ màn hình để duyệt kịch bản, đọc thử lời thoại và xem lại video.</p>
+<p><strong>Google Drive:</strong> Lập thư mục chung của nhóm, phân thư mục theo nhóm việc (nghiên cứu, kịch bản, video demo, infographic). Mỗi thành viên tải video và infographic của mình vào đây; người dựng lấy file từ thư mục này để ghép vào bản tổng hợp giữa kỳ của Nhóm 39.</p>
+<p><strong>Google Docs:</strong> Tổng hợp nghiên cứu, kịch bản và Hồ sơ làm việc nhóm vào các file dùng chung để mọi người cùng xem, bổ sung và góp ý trên cùng một phiên bản.</p></td>
+<td>Mọi thành viên tham gia đều sử dụng. Dữ liệu tập trung một nơi nên không thất lạc file, mọi người luôn làm trên cùng một phiên bản và không phải gửi file qua lại. Họp trực tuyến giúp cả nhóm trao đổi nhanh dù không ở cùng địa điểm. Nhờ vậy việc nộp và ghép sản phẩm diễn ra thuận lợi, góp phần giúp nhóm hoàn thành đúng các mốc thời hạn nội bộ.</td>
+</tr>
+<tr>
+<td>Capcut (Bản PC)</td>
+<td>Dựng video, chỉnh sửa âm thanh, tạo phụ đề tự động (Auto-caption).</td>
+<td><p>Import các nguồn video thô, cắt ghép đúng thứ tự kịch bản.</p>
+<p>Dùng tính năng Auto-caption và căn chỉnh lại font chữ, màu sắc.</p></td>
+<td><p>Video hoàn thiện mượt mà, thời lượng chuẩn xác trong khoảng 5-7 phút.</p>
+<p>Phụ đề tự động độ chính xác &gt;90%, giúp người xem dễ theo dõi.</p></td>
+</tr>
+<tr>
+<td><p>Canva</p>
+<p>Napkin AI</p></td>
+<td>Thiết kế thành phần trực quan: Infographic, biểu đồ, slide nền.</td>
+<td><p>Lựa chọn các mẫu thiết kế (templates) có phong cách hài hòa, đơn giản.</p>
+<p>Trực quan hóa số liệu phần "Lợi ích &amp; Thách thức" thành biểu đồ infographic để người xem dễ nắm bắt.</p></td>
+<td><p>Giúp video đạt tiêu chí thẩm mỹ cao, hình ảnh chuyên nghiệp, đồng nhất.</p>
+<p>Tránh việc kịch bản chữ quá nhiều gây nhàm chán.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>IV. TỔNG KẾT VÀ ĐÁNH GIÁ</strong></p>
+<ol type="1">
+<li><p><em><strong>Điểm mạnh của nhóm</strong></em>:</p></li>
+</ol>
+<p><em><strong>Tinh thần làm việc nhóm và kỷ luật tốt:</strong> Các thành viên tham gia đầy đủ 100% các buổi họp, hoàn thành đúng deadline nội bộ đã đề ra. Ngoài ra, việc trợ giúp giữa các thành viên diễn ra sôi nổi, nhanh chóng, không để vấn đề tồn đọng gây lãng phí thời gian, tăng hiệu quả.</em></p>
+<p><em><strong>Tối ưu hóa tốt công nghệ:</strong> Các công cụ được ứng dụng đã giúp tiết kiệm thời gian, sức lực, giúp deadline không bị chậm trễ.</em></p>
+<p><em><strong>Bám sát yêu cầu đề bài:</strong> Kịch bản đi thẳng vào trọng tâm là các ứng dụng AI thực tế tại Việt Nam, cấu trúc video rõ ràng, đáp ứng đúng yêu cầu thời lượng 5-7 phút và có đầy đủ phụ đề, hình ảnh minh họa chuyên nghiệp.</em></p>
+<ol start="2" type="1">
+<li><p><em><strong>Khó khăn và cách khắc phục</strong></em>:</p></li>
+</ol>
+<p><em><strong>Khó khăn khi cả nhóm không thể gặp trực tiếp, quay hình trực tuyến:</strong> Các thành viên ở nhiều nơi, khó quay chung và dễ lẫn tạp âm. Cách khắc phục: họp qua Google Meet; mỗi người thu âm phần đọc và quay màn hình demo riêng, gửi file vào thư mục chung trên Google Drive; khâu hậu kỳ xử lý tạp âm và thêm phụ đề tự động trên CapCut.</em></p>
+<p><em><strong>Khó khăn khi kịch bản vượt thời lượng 5–7 phút:</strong> Nội dung nghiên cứu nhiều, bản nháp đọc thử bị dài. Cách khắc phục: ở buổi 4, cả nhóm đọc thử, rút gọn lời thoại, chỉ giữ lại các từ khóa cốt lõi; chuyển số liệu sang infographic thay cho chữ; nếu vẫn dài thì rút gọn phần bối cảnh Việt Nam và giữ nguyên ba ứng dụng chính.</em></p>
+<p><em><strong>Khó khăn về độ tin cậy của nguồn và số liệu:</strong> Tài liệu nghiên cứu ban đầu chỉ ghi mã trích dẫn, chưa có danh mục tham khảo đầy đủ; AI có thể “ảo giác”; riêng ở Việt Nam chưa có báo cáo chính thức quy mô lớn. Cách khắc phục: lập bảng đối chiếu từng số liệu với nguồn gốc (UNESCO, OECD, IES, Georgiou 2026), hiện nguồn ở góc hình khi nêu số liệu; không nêu giá các gói trả phí vì dễ lỗi thời; nói rõ hạn chế về dữ liệu Việt Nam thay vì đưa con số chưa kiểm chứng.</em></p>
+<p><em><strong>Khó khăn về tiến độ và phân bổ công việc:</strong> Có một thành viên không tham gia các buổi làm việc, và ở một số khâu phản hồi còn chậm. Cách khắc phục: chia lại khối lượng cho năm thành viên còn lại; nhóm trưởng theo dõi tiến độ theo từng mốc, nhắc việc trong nhóm, và các thành viên hỗ trợ chỉnh sửa trực tiếp những phần cần hoàn thiện (như infographic, video demo) để không làm trễ hạn chung.</em></p>
+<ol start="3" type="1">
+<li><p><em><strong>Bài học kinh nghiệm rút ra</strong></em>:</p></li>
+</ol>
+<p><em><strong>Kỹ năng Prompt Engineering:</strong> Nhóm nhận ra chất lượng phản hồi từ AI phụ thuộc hoàn toàn vào cách thiết lập câu lệnh. Thay vì ỷ lại, nhóm rút ra bài học sâu sắc về tư duy phản biện. Mọi thông tin do AI tạo ra đều có rủi ro "ảo giác" và bắt buộc phải kiểm chứng chéo qua các nguồn uy tín. Kỹ năng này giúp sinh viên làm chủ công nghệ, tránh phụ thuộc thụ động và tối ưu hóa hiệu quả học tập.</em></p>
+<p><em><strong>Kỹ năng Quản trị thời gian &amp; Làm việc nhóm:</strong> Nhóm hiểu rằng làm việc tập thể đòi hỏi sự linh hoạt, khả năng ứng biến trước các sự cố khách quan thay vì yêu cầu sự hoàn hảo tuyệt đối. Tinh thần nhường nhịn, hỗ trợ lẫn nhau và tuân thủ tiến độ được ưu tiên, đảm bảo phân bổ khối lượng công việc công bằng, giúp duy trì tâm lý tích cực và hiệu suất chung.</em></p>
+<ol start="4" type="1">
+<li><p><em><strong>Bảng tự đánh giá mức độ đóng góp</strong></em></p></li>
+</ol>
+<table>
+
+<thead>
+<tr>
+<th><strong>Mã sinh viên</strong></th>
+<th><strong>Tên thành viên</strong></th>
+<th><strong>Chất lượng ý kiến/bài làm</strong></th>
+<th><strong>Tinh thần/Thái độ làm việc nhóm</strong></th>
+<th><strong>SV tự đánh giá</strong></th>
+<th><strong>Đánh giá của các thành viên trong nhóm</strong></th>
+<th><strong>Điểm đánh giá TB</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26002820</td>
+<td><em>Nguyễn Đình Nghĩa</em></td>
+<td><em>Kịch bản súc tích, đi thẳng vấn đề. Kỹ năng thuyết trình ổn.</em></td>
+<td><em>Chủ đạo tốt, tích cực trợ giúp các thành viên nhóm trong thời gian làm việc.</em></td>
+<td><em>10</em></td>
+<td><em>10; 10; 10; 10</em></td>
+<td><em>10</em></td>
+</tr>
+<tr>
+<td>25002531</td>
+<td><em>Bùi Công Vinh</em></td>
+<td><em>Định hướng khung kịch bản bao quát, logic; đóng góp khung video sáng tạo.</em></td>
+<td><em>Tinh thần trách nhiệm cực cao. Luôn chủ động hỗ trợ đồng đội gỡ lỗi phần mềm và đẩy nhanh tiến độ hậu kỳ.</em></td>
+<td><em>10</em></td>
+<td><em>10; 10; 10; 10</em></td>
+<td><em>10</em></td>
+</tr>
+<tr>
+<td>22001164</td>
+<td><em>Dương Hải Yến</em></td>
+<td><em>Thiết kế infographic dữ liệu cho phần thuyết trình và quay lại nội dung video demo. Chất lượng ở mức ổn, đáp ứng yêu cầu nhưng còn có thể cải thiện; một số phần cần nhóm can thiệp, chỉnh sửa lại.</em></td>
+<td><em>Có trách nhiệm với phần việc được giao và hoàn thành công việc. Hạn chế chính là phản hồi chậm, đôi lúc ảnh hưởng đến tiến độ chung của nhóm.</em></td>
+<td><em>9,5</em></td>
+<td><em>9,5; 9; 9; 9</em></td>
+<td><em>9,2</em></td>
+</tr>
+<tr>
+<td>25001695</td>
+<td><em>Trần Danh Vũ</em></td>
+<td><em>Phụ trách thiết kế infographic dữ liệu cho thuyết trình và quay lại nội dung video demo. Sản phẩm đạt mức ổn nhưng chưa thật sự tối ưu, cần được góp ý và chỉnh sửa thêm để hoàn thiện.</em></td>
+<td><em>Có ý thức trách nhiệm, nhận và thực hiện phần việc được giao.</em></td>
+<td><em>10</em></td>
+<td><em>10; 10; 10; 10</em></td>
+<td><em>10</em></td>
+</tr>
+<tr>
+<td>25002530</td>
+<td><em>Hoàng Quốc Việt</em></td>
+<td><em>Rà soát lỗi kịch bản tinh tế, quy hoạch Drive khoa học. Ứng dụng AI tốt nhưng cần chú ý kiểm soát tính nguyên bản.</em></td>
+<td><em>Nhiệt tình gánh vác việc chung và cởi mở sửa video. Tuy nhiên, đôi lúc cần dung hòa ý kiến cá nhân để tối ưu hiệu suất tập thể.</em></td>
+<td><em>9</em></td>
+<td><em>9,5; 10; 9; 8,5</em></td>
+<td><em>9,2</em></td>
+</tr>
+<tr>
+<td>21000868</td>
+<td><em>Nguyễn Đình Thống</em></td>
+<td><em>Thực hiện làm bài ở Nhóm 39 QHX2</em></td>
+<td><em>Thực hiện làm bài ở Nhóm 39 QHX2</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>NHÓM TRƯỞNG</strong></p>
+<p><em><strong>Nghĩa</strong></em></p>
+<p><em><strong>Nguyễn Đình Nghĩa</strong></em></p>
+</blockquote>
+</template>
+<template id="rp5"><p><strong>BÁO CÁO DỰ ÁN SÁNG TẠO NỘI DUNG SỐ BẰNG AI TẠO SINH</strong></p>
+<p>Chủ đề: Ứng dụng và mức độ hiệu quả của AI trong học ngoại ngữ và giáo dục (dạng bài viết)</p>
+<p>Sinh viên thực hiện: Nguyễn Đình Nghĩa – MSV: 26002820 – HUS</p>
+<h1>Bước 1: Lựa chọn dự án và mục tiêu</h1>
+<p>Dự án được chọn: <strong>bài viết</strong> "Học ngoại ngữ trong thời đại AI: công cụ hỗ trợ hay cái nạng?", dùng để tổng quan dữ liệu cho một bài báo khoa học về ứng dụng và mức độ hiệu quả của AI trong ngoại ngữ và giáo dục, kèm những lưu ý dành cho học sinh.</p>
+<ul>
+<li><p><strong>Nội dung:</strong> ba mảng theo yêu cầu gốc: (1) luyện phát âm và giao tiếp; (2) phản hồi bài viết và gia sư cá nhân hóa; (3) thiết kế bài giảng và đánh giá.</p></li>
+<li><p><strong>Đối tượng đọc:</strong> học sinh, sinh viên học ngoại ngữ; bài có phần quy tắc dùng AI.</p></li>
+<li><p><strong>Tính thách thức:</strong> AI tạo sinh dễ đưa ra số liệu thiếu nguồn hoặc gán sai nguồn, nên quy trình có thêm bước chấm điểm và kiểm chứng chéo trước khi viết.</p></li>
+</ul>
+<h1>Bước 2: Công cụ AI sử dụng</h1>
+<p>Dự án dùng <strong>3 công cụ AI tạo văn bản khác nhau</strong> trên cùng một yêu cầu, sau đó dùng kết quả của chúng để so sánh (Bảng 3). Vì sản phẩm là bài viết thuần văn bản, báo cáo tập trung vào nhóm công cụ này.</p>
+<p><em>Bảng 1: Ba công cụ AI và vai trò trong dự án</em></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Công cụ</strong></th>
+<th><strong>Vai trò trong dự án</strong></th>
+<th><strong>Đầu ra chính</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT (OpenAI)</td>
+<td>Thu thập số liệu theo prompt gốc</td>
+<td>Báo cáo .docx, có bảng và mô hình dùng AI có trách nhiệm</td>
+</tr>
+<tr>
+<td>Gemini (Google)</td>
+<td>Thu thập số liệu theo prompt gốc</td>
+<td>Báo cáo .pdf, có bảng tóm tắt, không có danh mục tham khảo</td>
+</tr>
+<tr>
+<td>Claude (Anthropic)</td>
+<td>Thu thập số liệu; sau đó đối chiếu nguồn, chỉnh draft, viết thêm 2 phiên bản</td>
+<td>Báo cáo .pdf (khoảng 15 tài liệu); Bản 1–3; bảng kiểm chứng</td>
+</tr>
+</tbody>
+</table>
+<h1>Bước 3: Nhật ký prompt và kết quả</h1>
+<ul>
+<li><p><strong>Prompt 1 (gốc, dùng cho cả ba công cụ):</strong> <em>"Bạn là một nhà nghiên cứu đang đi tìm dữ liệu về ứng dụng của AI trong "luyện phát âm và giao tiếp", "phản hồi bài viết, gia sư cá nhân hóa", "thiết kế bài giảng và đánh giá". Hãy chọn lọc những thông tin, số liệu quen thuộc về mức độ hiệu quả công cụ AI đối với sinh viên, đồng thời hãy nêu lên những hạn chế. Báo cáo phục vụ cho việc tổng quan lại dữ liệu cho một bài báo thuyết trình cho tạp chí khoa học."</em> Kết quả: ba báo cáo khác nhau rõ về nguồn và cách trình bày (Bảng 2, Bảng 3).</p></li>
+<li><p><strong>Prompt 2 (giai đoạn kiểm chứng):</strong> gửi Claude kèm ba báo cáo, bảng chấm và bản draft, yêu cầu đánh giá độ tin cậy, chỉnh draft theo nội dung các báo cáo và nháp thêm 2 phiên bản.</p></li>
+</ul>
+<p><em>Bảng 2: Nhật ký các lần dùng AI, kết quả và cách tích hợp</em></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Lần</strong></th>
+<th><strong>Công cụ</strong></th>
+<th><strong>Kết quả nhận được</strong></th>
+<th><strong>Cách chỉnh sửa và tích hợp</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ChatGPT</td>
+<td>Báo cáo có khung, bảng và cảnh báo; 7 tài liệu có DOI, nhiều số không có nguồn</td>
+<td>Giữ khung và cảnh báo; đánh dấu số chưa có nguồn (g = 0,58; ICC; 38,3%)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Gemini</td>
+<td>Bảng tóm tắt gọn, nhiều số Việt Nam, không có danh mục tham khảo</td>
+<td>Chỉ giữ số đã tìm được nguồn gốc; sửa N của nghiên cứu Harvard thành 194</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Claude</td>
+<td>Khoảng 15 tài liệu, đa số có DOI; cảnh báo bài bị rút; dài, thiếu dữ liệu Việt Nam</td>
+<td>Lấy làm nền số liệu; bổ sung nghiên cứu Việt Nam có nguồn (Hoang, 2025)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Claude (Prompt 2)</td>
+<td>28 nhóm số liệu được đối chiếu với nguồn gốc; điểm Bảng 3 giữ nguyên</td>
+<td>Ghi vào sheet "Kiểm chứng số liệu"; dùng để quyết định số liệu nào được vào bài</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Claude (Prompt 2)</td>
+<td>Bản 1 (chỉnh từ draft), Bản 2 và Bản 3</td>
+<td>So sánh ba bản, chọn Bản 1 làm sản phẩm cuối (Bước 5)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><strong>Chỉnh sửa trong draft:</strong> bỏ câu cho rằng UNESCO nhắc đến đối thoại kiểu Socrates vì không tìm được nguồn; mô tả đúng cỡ mẫu từng nghiên cứu, ví dụ 14 phỏng vấn ở Đại học Washington (Daud and Ghosh, 2026); thêm rủi ro của công cụ phát hiện AI với người học ngoại ngữ (Liang et al., 2023); thêm cảnh báo về bài tổng hợp đã bị tạp chí rút (Humanities and Social Sciences Communications, 2026). Số liệu Việt Nam: 240 sinh viên, 16 tuần, điểm nói IELTS tăng 0,78 so với 0,29 ở nhóm đối chứng (Hoang, 2025).</p></li>
+</ul>
+<h1>Bước 4: So sánh kết quả giữa các công cụ</h1>
+<p>Ba báo cáo được chấm theo 5 tiêu chí, mỗi tiêu chí 0–2 điểm, tổng tối đa 10 (Rất cao 9–10; Cao 7–8; Trung bình 5–6; Thấp ≤ 4), sau đó từng số liệu được đối chiếu với nguồn gốc. Chi tiết nằm trong tệp bảng đánh giá, sheet "Kiểm chứng số liệu".</p>
+<p><em>Bảng 3: Điểm 5 tiêu chí và kết quả đối chiếu số liệu của ba công cụ</em></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Hạng</strong></th>
+<th><strong>Công cụ</strong></th>
+<th><strong>Chính xác số liệu</strong></th>
+<th><strong>Nguồn trích dẫn</strong></th>
+<th><strong>Bao phủ, bối cảnh VN</strong></th>
+<th><strong>Thận trọng khoa học</strong></th>
+<th><strong>Trình bày</strong></th>
+<th><strong>Tổng /10</strong></th>
+<th><strong>Mức</strong></th>
+<th><strong>Đối chiếu (khớp / lệch / không truy được / chưa kiểm)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Claude</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td><strong>8</strong></td>
+<td>Cao</td>
+<td>8 / 0 / 0 / 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ChatGPT</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td><strong>7</strong></td>
+<td>Cao</td>
+<td>5 / 0 / 0 / 3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Gemini</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td><strong>6</strong></td>
+<td>Trung bình</td>
+<td>5 / 2 / 4 / 0</td>
+</tr>
+</tbody>
+</table>
+<table>
+
+<thead>
+<tr>
+<th><p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-6af5b3db.jpg"></p>
+<p><em>Hình 1: Ảnh chụp bảng đánh giá 3 công cụ AI (đoạn chat chấm điểm)</em></p></th>
+<th><ul>
+<li><p><strong>Claude (8/10):</strong> số liệu kiểm được đều khớp nguồn gốc, có cảnh báo bài bị rút; yếu ở dữ liệu Việt Nam và độ dài.</p></li>
+<li><p><strong>ChatGPT (7/10):</strong> khung và cảnh báo tốt; g = 2,331 truy được tới một bản tóm tắt hội nghị nhưng quá lớn nên chỉ dùng thận trọng; 3 nhóm số chưa kiểm.</p></li>
+<li><p><strong>Gemini (6/10):</strong> nhiều số đúng nhưng không nêu nguồn; 2 chỗ lệch (N = 316 thay vì 194; "68%" thực ra là giáo viên K-12 Mỹ); số liệu Việt Nam không truy được.</p></li>
+<li><p><strong>Lưu ý:</strong> Claude vừa bị chấm vừa đối chiếu, nên kết luận dựa trên nguồn gốc thay vì đánh giá chủ quan.</p></li>
+</ul></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><em>Bảng 4: Ví dụ các số liệu được đối chiếu với nguồn gốc</em></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Số liệu hoặc thông tin</strong></th>
+<th><strong>Công cụ nêu</strong></th>
+<th><strong>Kết quả đối chiếu</strong></th>
+<th><strong>Nhận định</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cỡ mẫu nghiên cứu Harvard (Kestin et al., 2025)</td>
+<td>Gemini: N = 316</td>
+<td>Bài gốc ghi 194 sinh viên</td>
+<td><strong>Lệch</strong>; đã sửa trong bài</td>
+</tr>
+<tr>
+<td>"68%" ở phần giáo viên</td>
+<td>Gemini</td>
+<td>Là tỷ lệ giáo viên K-12 ở Mỹ, không phải sinh viên</td>
+<td><strong>Lệch</strong>; không dùng</td>
+</tr>
+<tr>
+<td>g = 2,331</td>
+<td>ChatGPT</td>
+<td>Truy được tới một bản tóm tắt hội nghị; mức ảnh hưởng quá lớn</td>
+<td><strong>Dùng thận trọng</strong>, kèm lời cảnh báo</td>
+</tr>
+<tr>
+<td>Bài tổng hợp Wang and Fan (2025)</td>
+<td>Claude: cảnh báo đã bị rút</td>
+<td>Khớp thông báo rút bài của tạp chí (2026)</td>
+<td><strong>Khớp</strong>; không dẫn làm bằng chứng</td>
+</tr>
+<tr>
+<td>Số liệu về sinh viên Việt Nam</td>
+<td>Gemini</td>
+<td>Không truy được nguồn gốc</td>
+<td><strong>Không dùng</strong>; thay bằng Hoang (2025)</td>
+</tr>
+</tbody>
+</table>
+<p>Kết luận so sánh: độ tin cậy gồm cả độ đúng lẫn khả năng truy nguồn. Không báo cáo nào dùng nguyên bản được; cần kết hợp và kiểm chứng.</p>
+<h1>Bước 5: Hoàn thiện sản phẩm và đóng góp của bản thân</h1>
+<p>Bài viết được hoàn thiện thành ba phiên bản (Phụ lục A–C, Bảng 5). <strong>Bản 1 được chọn làm sản phẩm cuối</strong> vì giữ khung của draft, phủ đủ ba mảng của yêu cầu gốc và có dữ liệu Việt Nam; Bản 2 và Bản 3 là các phiên bản trung gian với góc nhìn khác.</p>
+<p><em>Bảng 5: Ba phiên bản của bài viết</em></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Phiên bản</strong></th>
+<th><strong>Góc nhìn</strong></th>
+<th><strong>Điểm mạnh</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bản 1 (sản phẩm cuối)</td>
+<td>Chỉnh từ draft: AI giúp gì, nghiên cứu nói gì, mặt trái, quy tắc</td>
+<td>Đủ 3 mảng của yêu cầu gốc; số liệu đã đối chiếu; có dữ liệu Việt Nam</td>
+</tr>
+<tr>
+<td>Bản 2</td>
+<td>Năm con số và cách đọc đúng từng con số</td>
+<td>Rèn tư duy phản biện số liệu; gắn với kết quả so sánh ba công cụ</td>
+</tr>
+<tr>
+<td>Bản 3</td>
+<td>Kế hoạch 4 tuần cho học sinh, có prompt mẫu</td>
+<td>Thực hành được ngay; bám yêu cầu "lưu ý cho học sinh"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Đóng góp riêng:</strong> đặt prompt gốc, chia ba mảng nội dung và chạy trên ba công cụ để so sánh; chọn cách chấm 0–2 điểm và ngưỡng mức; quyết định kiểm chứng chéo thay vì dùng nguyên báo cáo; chọn phiên bản cuối và viết phần trải nghiệm cá nhân trong bài.</p>
+<p><strong>Bước 6: Phân tích vai trò của AI trong quá trình sáng tạo</strong></p>
+<p><strong>AI làm tốt.</strong> Ba công cụ tổng hợp nhiều nghiên cứu trong vài phút, dựng khung bài, lập bảng và viết được nhiều phiên bản theo các góc nhìn khác nhau, việc mà làm thủ công mất nhiều giờ. Khi được yêu cầu đối chiếu, AI cũng chỉ ra được lỗi cụ thể, ví dụ cỡ mẫu của nghiên cứu Harvard phải là 194 chứ không phải 316 (Kestin et al., 2025).</p>
+<p><strong>Hạn chế.</strong> Số liệu có thể thiếu nguồn hoặc gán sai nguồn; con số quá đẹp như g = 2,331 dễ bị hiểu thành "AI hiệu quả gấp nhiều lần"; số liệu chưa kiểm vẫn được trình bày như đã chắc chắn. Ngay cả bản draft do AI hỗ trợ viết cũng có câu không truy được nguồn (ý về đối thoại kiểu Socrates của UNESCO) và phải bỏ. Hạn chế lớn nhất là AI không tự biết mình sai: độ tự tin của giọng văn không phản ánh độ đúng của nội dung.</p>
+<p><strong>Thay đổi quy trình.</strong> Quy trình chuyển từ "viết rồi tìm nguồn" sang "thu thập từ ba công cụ, chấm điểm, kiểm chứng, rồi mới viết". Thời gian không còn dành cho soạn thảo mà dành cho kiểm tra và lựa chọn: đọc nguồn gốc, so con số với bài gốc, quyết định giữ hay bỏ. Việc dùng ba công cụ song song giúp phát hiện chỗ lệch, vì một số liệu xuất hiện ở công cụ này nhưng khác hoặc vắng ở công cụ kia.</p>
+<p><strong>Vấn đề đạo đức.</strong> Bài ghi rõ việc dùng AI và đánh dấu số liệu chưa kiểm chứng; tránh dùng nguồn đã bị rút (Humanities and Social Sciences Communications, 2026); diễn đạt lại và dẫn nguồn thay vì chép nguyên văn; không để AI viết phần trải nghiệm cá nhân; không đưa dữ liệu cá nhân vào công cụ. Bài cũng nhắc người học rằng công cụ phát hiện văn bản AI có thể nhận nhầm bài của người học ngoại ngữ (Liang et al., 2023), nên minh bạch về cách dùng AI an toàn hơn là giấu.</p>
+<p><strong>Đối chiếu với yêu cầu của đề bài:</strong></p>
+<p><em>Bảng 6: Mức độ đáp ứng các yêu cầu của đề bài</em></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Yêu cầu</strong></th>
+<th><strong>Tình trạng</strong></th>
+<th><strong>Ghi chú</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chọn một dự án</td>
+<td>Đã đáp ứng</td>
+<td>Bài viết (Bước 1)</td>
+</tr>
+<tr>
+<td>Dùng ít nhất 3 công cụ AI</td>
+<td>Đã đáp ứng một phần</td>
+<td>Ba công cụ cùng loại (văn bản); chưa dùng công cụ hình ảnh hoặc thiết kế</td>
+</tr>
+<tr>
+<td>Ghi lại prompt và kết quả</td>
+<td>Đã đáp ứng</td>
+<td>Bước 3, Bảng 2</td>
+</tr>
+<tr>
+<td>So sánh các công cụ</td>
+<td>Đã đáp ứng</td>
+<td>Bước 4, Bảng 3 và Bảng 4</td>
+</tr>
+<tr>
+<td>Kết hợp đầu ra AI với đóng góp riêng</td>
+<td>Cần bổ sung</td>
+<td>Còn ô trống ở Bước 5 để viết phần tự làm</td>
+</tr>
+<tr>
+<td>Ảnh chụp quá trình dùng AI và phiên bản trung gian</td>
+<td>Cần bổ sung</td>
+<td>Phiên bản trung gian ở Phụ lục A–C; ảnh chụp phiên làm việc cần chèn ở Bước 3</td>
+</tr>
+</tbody>
+</table>
+<h1>Danh mục tài liệu tham khảo (định dạng Harvard)</h1>
+<p>Anthropic (2026) <em>Claude</em> [Large language model]. Available at: https://claude.ai (Accessed: 22 November 2026).</p>
+<p>Bastani, H. <em>et al.</em> (2025) 'Generative AI without guardrails can harm learning: evidence from high school mathematics', <em>PNAS</em>, 122(26), e2422633122. doi: 10.1073/pnas.2422633122.</p>
+<p>Daud, S. and Ghosh, S. (2026) 'Generative AI and academic self-confidence: understanding how AI tools influence English learning motivation among multilingual and international students', <em>Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society</em>. Available at: https://ojs.aaai.org/index.php/AIES/article/download/43179/50739/47285 (Accessed: 22 November 2026).</p>
+<p>Google (2026) <em>Gemini</em> [Large language model]. Available at: https://gemini.google.com (Accessed: 22 November 2026).</p>
+<p>Hoang, N.H. (2025) 'AI for English speaking practice: a study of effectiveness and engagement among Vietnamese university learners', <em>Australasian Journal of Educational Technology</em>, 41(3). Available at: https://ajet.org.au/index.php/AJET/article/download/10050/2185/34379 (Accessed: 22 November 2026).</p>
+<p>Humanities and Social Sciences Communications (2026) <em>Retraction note for Wang and Fan (2025)</em>, 22 April. Available at: https://www.nature.com/articles/s41599-026-07310-z (Accessed: 22 November 2026).</p>
+<p>Kestin, G. <em>et al.</em> (2025) 'AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting', <em>Scientific Reports</em>, 15, 17458. doi: 10.1038/s41598-025-97652-6.</p>
+<p>Liang, W. <em>et al.</em> (2023) 'GPT detectors are biased against non-native English writers', <em>Patterns</em>, 4(7), 100779. doi: 10.1016/j.patter.2023.100779.</p>
+<p>OpenAI (2026) <em>ChatGPT</em> [Large language model]. Available at: https://chatgpt.com (Accessed: 22 November 2026).</p>
+<p><strong>Phụ lục A: Sản phẩm cuối cùng (Bản 1)</strong></p>
+<p>Học ngoại ngữ trong thời đại AI: công cụ hỗ trợ hay cái nạng?</p>
+<p>22/11/2026 · @www · Bản 1 (chỉnh từ bản nháp gốc, đã đối chiếu số liệu với nguồn)</p>
+<p>Một chatbot có thể sửa bài viết tiếng Anh của bạn lúc 11 giờ đêm, giải thích từng lỗi và sẵn sàng làm lại nếu bạn hỏi lần thứ mười. Câu hỏi đáng bàn hôm nay không còn là "có nên dùng AI để học ngoại ngữ không", mà là "dùng thế nào để mình vẫn thực sự học được". Bài viết này đi qua ba việc: AI giúp được gì, nghiên cứu hiện có nói gì, và những quy tắc để AI là công cụ chứ không phải cái nạng.</p>
+<h1>AI làm được gì cho người tự học</h1>
+<p>Với người tự học, AI hữu ích nhất ở bốn vai trò.</p>
+<ol type="1">
+<li><p><strong>Bạn luyện hội thoại không phán xét.</strong> Nói sai trước một cỗ máy ít áp lực hơn nói sai trước lớp. Các tổng hợp nghiên cứu ghi nhận người học bớt lo âu và tự tin hơn khi nói (số liệu ở phần sau).</p></li>
+<li><p><strong>Người sửa bài có giải thích.</strong> Thay vì chỉ trả về bản đã sửa, bạn có thể yêu cầu AI chỉ ra lỗi, gọi tên quy tắc ngữ pháp và cho thêm ví dụ.</p></li>
+<li><p><strong>Người soạn tài liệu theo đúng trình độ.</strong> Bạn có thể xin một đoạn đọc về chủ đề mình quan tâm (vật lý, lịch sử, thể thao) với từ vựng vừa sức, kèm câu hỏi kiểm tra.</p></li>
+<li><p><strong>Người hỏi ngược, nếu bạn yêu cầu.</strong> Thay vì đưa đáp án, AI có thể được thiết lập để gợi ý từng bước. Ở Harvard, một gia sư AI được thiết kế riêng theo nguyên tắc sư phạm như vậy đã giúp sinh viên vật lý nhập môn học nhiều hơn trong thời gian ngắn hơn so với lớp học chủ động (Kestin và cs., 2025). Điều kiện đi kèm rất quan trọng, và phần "Mặt trái" bên dưới sẽ nói rõ.</p></li>
+</ol>
+<h1>Nghiên cứu nói gì</h1>
+<h2>Bức tranh chung</h2>
+<p>Bức tranh rộng nhất là một <a href="https://communities.springernature.com/posts/can-generative-ai-really-improve-language-learning-what-51-studies-tell-us">phân tích tổng hợp</a> trên tạp chí <em>Discover Computing</em> (2026) của Saarela, Gunasekara và Kumarage, gộp 51 nghiên cứu với 175 chỉ số hiệu ứng. Kết quả: AI tạo sinh có tác động tích cực lớn và có ý nghĩa thống kê lên cả năng lực ngôn ngữ (viết, từ vựng, nói, ngữ pháp) lẫn các yếu tố tâm lý như sự tự tin và bớt lo âu. Hiệu quả rõ nhất ở môi trường học ngoài lớp và ở kỹ năng tạo ra ngôn ngữ như viết và nói. Nhóm tác giả cũng nêu giới hạn: phần lớn nghiên cứu ngắn hạn, nhiều nghiên cứu dựa trên tự báo cáo, và bằng chứng tập trung vào kỹ năng viết, nên chưa nói được nhiều về hiệu quả lâu dài.</p>
+<h2>Luyện phát âm và giao tiếp</h2>
+<p>Tổng hợp của Ngo, Chen và Lai (2024) trên 15 nghiên cứu về nhận dạng giọng nói tự động (ASR) cho kích thước ảnh hưởng trung bình g = 0,69. Bên trong con số này có ba chi tiết đáng nhớ: tác động rõ hơn ở âm riêng lẻ (g = 0,82) so với ngữ điệu và trọng âm (g = 0,37); luyện cùng bạn học (g = 0,89) hiệu quả hơn luyện một mình (g = 0,44); và các can thiệp chỉ kéo dài 1 đến 4 tuần gần như không tạo khác biệt (g = 0,07).</p>
+<p>Ở Việt Nam, <a href="https://ajet.org.au/index.php/AJET/article/download/10050/2185/34379">Hoang (2025)</a> theo dõi 240 sinh viên năm hai ở bốn trường đại học trong 16 tuần. Nhóm luyện nói với công cụ AI (30 phút mỗi ngày, 5 ngày mỗi tuần, song song với giờ học thường) tăng điểm nói theo thang IELTS từ 5,43 lên 6,21. Nhóm đối chứng, vốn dùng các hoạt động nói có cấu trúc trong thời gian tương đương, tăng từ 5,39 lên 5,68. Chênh lệch giữa hai nhóm là d = 0,72. Đây là thiết kế bán thực nghiệm, phần "mức độ gắn kết" do sinh viên tự báo cáo, và thời gian chỉ 16 tuần.</p>
+<h2>Phản hồi bài viết</h2>
+<p>Phân tích 20 nghiên cứu về phản hồi tự động trong viết (Fleckenstein và cs., 2023) cho g = 0,55, tức mức trung bình. Nhưng chính các tác giả cảnh báo độ dị biệt lớn: khoảng dự báo 95% chạy từ −1,02 đến 2,12, nghĩa là một số bối cảnh cho kết quả âm. Hiệu quả không phải điều tự động có.</p>
+<p>Một thí nghiệm nhỏ hơn cho thấy mặt còn lại. Nghiên cứu của Fan và cs. (<a href="https://arxiv.org/pdf/2412.09315">bản thảo arXiv</a>) chia ngẫu nhiên 117 sinh viên đại học (học tiếng Anh như ngôn ngữ thứ hai) thành bốn nhóm để viết một bài luận rồi chỉnh sửa. Nhóm dùng ChatGPT tăng điểm bài viết nhiều nhất (trung bình 3,6 điểm, so với 1,40 đến 1,63 ở ba nhóm còn lại). Nhưng kiến thức thu được và khả năng vận dụng sang tình huống mới không khác nhóm nào cả. Các tác giả gọi hiện tượng nhóm AI liên tục quay lại hỏi chatbot mà ít tự đánh giá là "lười siêu nhận thức" (metacognitive laziness), và nói rõ họ chưa có thước đo riêng cho hiện tượng này. Thí nghiệm chỉ có một nhiệm vụ, mẫu nhỏ và thời gian ngắn. Dù vậy, nó đặt ra một câu hỏi đáng nhớ: điểm số tăng có phải là bạn đã học được nhiều hơn?</p>
+<h1>Mặt trái: khi AI làm hộ phần khó nhất</h1>
+<p>Phần khó nhất của việc học ngoại ngữ là nhớ, dùng và tự sửa lỗi, đúng là phần AI dễ làm hộ nhất. Giới nghiên cứu gọi đó là "dồn gánh nặng nhận thức" (cognitive offloading): người học giao việc suy nghĩ cho công cụ và dần mất thói quen tự vận động trí nhớ và lập luận.</p>
+<p>Bằng chứng rõ nhất đến từ một thí nghiệm ở môn toán, không phải ngoại ngữ, nhưng cơ chế thì giống nhau. <a href="https://doi.org/10.1073/pnas.2422633122">Bastani và cs. (PNAS, 2025)</a> cho gần 1.000 học sinh THPT ở Thổ Nhĩ Kỳ dùng GPT-4 để luyện tập. Nhóm dùng giao diện giống ChatGPT làm bài luyện tập tốt hơn nhóm đối chứng 48%, nhưng khi bỏ AI để thi, điểm thấp hơn nhóm đối chứng 17%. Nhóm dùng phiên bản gia sư có chốt chặn sư phạm (gợi ý thay vì đưa đáp án) làm bài luyện tập tốt hơn 127% và điểm thi ngang nhóm đối chứng. Cùng một mô hình, hai cách thiết kế, hai kết quả khác nhau.</p>
+<p>Một nghiên cứu phỏng vấn 14 người học tiếng Anh đa ngôn ngữ tại Đại học Washington (<a href="https://ojs.aaai.org/index.php/AIES/article/download/43179/50739/47285">Daud &amp; Ghosh, 2026</a>) ghi nhận cả hai chiều. Bài nộp trông tự tin hơn, nhưng sự tự tin ấy dựa vào bản đã được AI chỉnh chứ không phải năng lực của chính người học, và 6 trong 14 người lo mình đang hình thành "giọng văn AI". Mẫu rất nhỏ và chỉ ở một trường, nên đây là tín hiệu để theo dõi chứ chưa phải kết luận.</p>
+<p>Còn ba rủi ro thực tế khác:</p>
+<ul>
+<li><p><strong>Trả lời tự tin nhưng sai.</strong> Chatbot có thể đưa ra nội dung nghe hợp lý nhưng không đúng ("ảo giác", hallucination). Với người mới học, đây là lỗi khó phát hiện nhất.</p></li>
+<li><p><strong>Công cụ phát hiện AI có thể oan người học ngoại ngữ.</strong> <a href="https://doi.org/10.1016/j.patter.2023.100779">Liang và cs. (2023)</a> thử bảy công cụ phát hiện trên 91 bài luận TOEFL của người học không bản ngữ: trung bình 61,3% bài bị gán nhãn "do AI viết", trong khi bài của học sinh lớp 8 bản ngữ gần như không bị nhầm. Nếu bài của bạn bị nghi, kết quả của một công cụ như vậy không phải bằng chứng.</p></li>
+<li><p><strong>Dữ liệu cá nhân.</strong> <a href="https://news.un.org/en/story/2023/09/1140477">Hướng dẫn của UNESCO (2023)</a> kêu gọi các quốc gia quy định việc dùng AI tạo sinh trong giáo dục, trong đó có bảo vệ dữ liệu cá nhân và cân nhắc giới hạn độ tuổi 13 khi dùng trong lớp học.</p></li>
+</ul>
+<h1>Phía người dạy</h1>
+<p>Với giáo viên, bằng chứng chắc nhất hiện nay là về thời gian. Một thử nghiệm ngẫu nhiên của Education Endowment Foundation ở Anh, với 259 giáo viên khoa học tại 68 trường trung học, cho thấy dùng ChatGPT kèm một bản hướng dẫn giúp giảm khoảng 31% thời gian soạn bài (trung bình 25,3 phút mỗi tuần). Cần nhớ đó là môn khoa học lớp 7 và 8, không phải ngoại ngữ đại học, và nghiên cứu đo thời gian soạn bài chứ không đo việc học của học sinh. Ở khâu đánh giá, ví dụ về công cụ phát hiện AI ở trên cho thấy vì sao giáo viên vẫn cần giữ quyền quyết định cuối cùng.</p>
+<h1>Một lưu ý về nguồn số liệu</h1>
+<p>Khi tìm số liệu, bạn sẽ gặp những con số rất đẹp. Một phân tích tổng hợp về tác động của ChatGPT lên việc học (Wang &amp; Fan, 2025) từng được trích dẫn rất rộng nhưng đã bị tạp chí rút ngày 22/4/2026 vì những sai lệch trong phân tích, nên bài này không dùng nó. Hai thói quen giúp tự bảo vệ: luôn hỏi con số đó đo ở nhóm nào, trong bao lâu; và nhớ rằng kích thước ảnh hưởng g hay d không phải là "phần trăm sinh viên tiến bộ". Theo quy ước thường dùng, khoảng 0,2 là nhỏ, 0,5 là trung bình, 0,8 là lớn.</p>
+<h1>Năm quy tắc để AI là công cụ, không phải cái nạng</h1>
+<p>Từ những gì ở trên, nguyên tắc chung là: AI nên đứng sau bạn, không đứng thay bạn.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>Tình huống</strong></th>
+<th><strong>Nên</strong></th>
+<th><strong>Tránh</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Viết</td>
+<td>Tự viết bản nháp trước, rồi nhờ AI chỉ lỗi và giải thích, dặn rõ "đừng viết lại bài"</td>
+<td>Nhờ AI viết cả bài rồi chép lại</td>
+</tr>
+<tr>
+<td>Nói</td>
+<td>Đề nghị AI đóng vai một tình huống, nói xong mới xin nhận xét; thỉnh thoảng luyện cùng bạn học</td>
+<td>Chỉ đọc lại những câu AI soạn sẵn</td>
+</tr>
+<tr>
+<td>Từ vựng</td>
+<td>Xin ví dụ, rồi tự đặt câu và ôn lại sau vài ngày</td>
+<td>Xin danh sách từ rồi không ôn</td>
+</tr>
+<tr>
+<td>Kiểm chứng</td>
+<td>Đối chiếu từ điển hoặc giáo trình khi AI giải thích điều lạ</td>
+<td>Tin ngay mọi câu trả lời</td>
+</tr>
+<tr>
+<td>Dữ liệu và bài nộp</td>
+<td>Chỉ nhập nội dung không nhạy cảm; khai báo việc dùng AI theo quy định của trường</td>
+<td>Đưa thông tin cá nhân, tài liệu mật; giấu việc dùng AI</td>
+</tr>
+</tbody>
+</table>
+<h1>Kết luận</h1>
+<p>Bằng chứng hiện có cho thấy AI có thể giúp việc học ngoại ngữ tốt hơn, nhưng chủ yếu khi người học vẫn là người làm việc chính và khi công cụ được thiết kế để buộc người học phải nghĩ. Điểm số đẹp hơn chưa chắc là hiểu biết sâu hơn. Phần lớn nghiên cứu còn ngắn hạn, và trong những tài liệu mình xem, dữ liệu có đối chứng ở Việt Nam mới chỉ là một vài nghiên cứu lẻ, nên hiệu quả lâu dài vẫn cần thêm nghiên cứu. Cách dùng đáng tin nhất hiện nay là tự thử trước, nhờ AI phản hồi sau, và luôn kiểm chứng những gì nó nói.</p>
+<p><strong>Trải nghiệm của riêng tôi.</strong> [BẠN ĐIỀN: 3-5 câu kể thật về lần bạn dùng AI để học ngoại ngữ, ví dụ AI sửa đúng điều gì, sai ở đâu, bạn đã kiểm chứng bằng cách nào.]</p>
+<blockquote>
+<p><em>Ghi chú minh bạch:</em> tư liệu ban đầu do ChatGPT, Gemini và Claude tổng hợp; các số liệu trong bài đã được đối chiếu lại với nguồn gốc nêu ở phần tham khảo.</p>
+</blockquote>
+<h1>Nguồn tham khảo</h1>
+<ul>
+<li><p>Saarela, M., Gunasekara, S., &amp; Kumarage, S. (2026). A meta-analysis of generative AI effects on language proficiency and affective–cognitive outcomes in language learning. <em>Discover Computing</em>, 29, 116. https://doi.org/10.1007/s10791-026-10015-1</p></li>
+<li><p>Ngo, T. T.-N., Chen, H. H.-J., &amp; Lai, K. K.-W. (2024). The effectiveness of automatic speech recognition in ESL/EFL pronunciation: A meta-analysis. <em>ReCALL</em>, 36(1), 4–21. https://doi.org/10.1017/S0958344023000113</p></li>
+<li><p>Hoang, N. H. (2025). AI for English speaking practice: A study of effectiveness and engagement among Vietnamese university learners. <em>Australasian Journal of Educational Technology</em>, 41(3). <a href="https://ajet.org.au/index.php/AJET/article/download/10050/2185/34379">Liên kết</a></p></li>
+<li><p>Fleckenstein, J., Liebenow, L. W., &amp; Meyer, J. (2023). Automated feedback and writing: A multi-level meta-analysis of effects on students' performance. <em>Frontiers in Artificial Intelligence</em>, 6, 1162454. https://doi.org/10.3389/frai.2023.1162454</p></li>
+<li><p>Fan, Y., Tang, L., Le, H., Shen, K., Tan, S., Zhao, Y., Shen, Y., Li, X., &amp; Gašević, D. (2025). Beware of metacognitive laziness: Effects of generative AI on learning motivation, processes, and performance. <em>British Journal of Educational Technology</em>, 56(2), 489–530. https://doi.org/10.1111/bjet.13544 (bản thảo: <a href="https://arxiv.org/pdf/2412.09315">arXiv 2412.09315</a>)</p></li>
+<li><p>Kestin, G., Miller, K., Klales, A., Milbourne, T., &amp; Ponti, G. (2025). AI tutoring outperforms in-class active learning: An RCT introducing a novel research-based design in an authentic educational setting. <em>Scientific Reports</em>, 15, 17458. https://doi.org/10.1038/s41598-025-97652-6</p></li>
+<li><p>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>PNAS</em>, 122(26), e2422633122. https://doi.org/10.1073/pnas.2422633122</p></li>
+<li><p>Daud, S., &amp; Ghosh, S. (2026). Generative AI and academic self-confidence: Understanding how AI tools influence English learning motivation among multilingual and international students. <em>Proceedings of AAAI/ACM AIES 2026</em>. <a href="https://ojs.aaai.org/index.php/AIES/article/download/43179/50739/47285">Liên kết</a></p></li>
+<li><p>Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., &amp; Zou, J. (2023). GPT detectors are biased against non-native English writers. <em>Patterns</em>, 4(7), 100779. https://doi.org/10.1016/j.patter.2023.100779</p></li>
+<li><p>Education Endowment Foundation &amp; NFER (2024). ChatGPT in lesson preparation: Teacher Choices trial. <a href="https://educationendowmentfoundation.org.uk/news/teachers-using-chatgpt-alongside-a-guide-to-support-them-to-use-it-effectively-can-cut-lesson-planning-time-by-over-30-per-cent">Thông cáo</a></p></li>
+<li><p>UNESCO (2023). <em>Guidance for generative AI in education and research</em>, qua bản tin <a href="https://news.un.org/en/story/2023/09/1140477">UN News</a>.</p></li>
+<li><p>Thông báo rút bài Wang &amp; Fan (2025), <em>Humanities and Social Sciences Communications</em>, 22/4/2026: https://www.nature.com/articles/s41599-026-07310-z; tường thuật: <a href="https://nepc.colorado.edu/node/14336">NEPC</a>.</p></li>
+</ul>
+<p><strong>Phụ lục B: Phiên bản trung gian (Bản 2)</strong></p>
+<p>Năm con số về AI và học ngoại ngữ, và cách đừng hiểu sai chúng</p>
+<p>22/11/2026 · @www · Bản 2 (góc nhìn: đọc số liệu cho đúng)</p>
+<p>Tìm hiểu về AI trong giáo dục, bạn sẽ gặp rất nhiều con số: "hiệu quả lớn", "tăng 127%", "95% giảng viên lo ngại". Phần lớn đều có thật, nhưng thường bị cắt khỏi bối cảnh. Một phân tích tổng hợp về ChatGPT từng được trích dẫn rất rộng (Wang &amp; Fan, 2025) còn bị tạp chí rút vào ngày 22/4/2026 vì các sai lệch trong phân tích. Dưới đây là năm con số chọn lọc, mỗi con số kèm điều nó thực sự nói và điều không nên suy ra từ nó.</p>
+<blockquote>
+<p><strong>Cách đọc g và d.</strong> Đây là kích thước ảnh hưởng chuẩn hóa. Theo quy ước thường dùng, khoảng 0,2 là nhỏ, 0,5 là trung bình, 0,8 là lớn. Chúng <strong>không</strong> phải là "phần trăm sinh viên tiến bộ", và không nên so trực tiếp giữa các nghiên cứu khác đối tượng, thời gian hay thước đo.</p>
+</blockquote>
+<h1>1. g = 0,69: luyện phát âm với nhận dạng giọng nói</h1>
+<p><strong>Nguồn.</strong> Ngo, Chen và Lai (2024), tổng hợp 15 nghiên cứu (38 kích thước ảnh hưởng) về công nghệ nhận dạng giọng nói tự động (ASR) trong luyện phát âm tiếng Anh.</p>
+<p><strong>Nó nói gì.</strong> ASR có tác động trung bình đến khá lớn lên phát âm.</p>
+<p><strong>Đừng suy ra.</strong> Rằng cứ dùng ứng dụng là phát âm tốt lên. Khoảng tin cậy 95% của con số này khá rộng (từ 0,31 đến 1,08). Hiệu quả khác nhau rõ rệt theo cách dùng: với âm riêng lẻ g = 0,82 nhưng với ngữ điệu và trọng âm chỉ g = 0,37; luyện cùng bạn học g = 0,89, luyện một mình g = 0,44; và các can thiệp chỉ 1 đến 4 tuần gần như không có tác dụng (g = 0,07).</p>
+<h1>2. 3,6 so với 1,40 đến 1,63: điểm viết tăng, kiến thức thì không</h1>
+<p><strong>Nguồn.</strong> Fan và cs. (2025): 117 sinh viên đại học học tiếng Anh như ngôn ngữ thứ hai, chia ngẫu nhiên thành bốn nhóm viết và chỉnh sửa một bài luận.</p>
+<p><strong>Nó nói gì.</strong> Nhóm dùng ChatGPT tăng điểm bài viết trung bình 3,6 điểm, nhiều hơn hẳn ba nhóm còn lại (1,40 đến 1,63).</p>
+<p><strong>Đừng suy ra.</strong> Rằng nhóm đó học giỏi hơn. Kiến thức thu được và khả năng vận dụng sang tình huống mới không khác nhóm nào. Tác giả đặt tên cho hiện tượng này là "lười siêu nhận thức", đồng thời thừa nhận chưa có thước đo riêng cho nó, và mẫu chỉ làm một nhiệm vụ trong thời gian ngắn. Điểm của một bài viết đo bài viết, không đo người viết.</p>
+<h1>3. +48%, −17% và +127%: cùng một AI, hai cách thiết kế</h1>
+<p><strong>Nguồn.</strong> Bastani và cs. (PNAS, 2025): gần 1.000 học sinh THPT ở Thổ Nhĩ Kỳ luyện toán với GPT-4. Đây là môn toán chứ không phải ngoại ngữ.</p>
+<p><strong>Nó nói gì.</strong> Nhóm dùng giao diện giống ChatGPT làm bài luyện tập tốt hơn đối chứng 48%, nhưng khi bỏ AI để thi thì thấp hơn đối chứng 17%. Nhóm dùng gia sư có chốt chặn sư phạm tốt hơn 127% khi luyện tập, và điểm thi ngang đối chứng.</p>
+<p><strong>Đừng suy ra.</strong> Rằng "AI làm giảm khả năng học" hay "AI luôn giúp ích". Con số nói về thiết kế: hỏi gợi ý từng bước khác hẳn với đưa đáp án. Cũng đừng bỏ qua điểm yếu của cả hai nhóm AI: không nhóm nào thi hơn đối chứng.</p>
+<h1>4. 61,3%: bộ phát hiện AI "oan" người học ngoại ngữ</h1>
+<p><strong>Nguồn.</strong> Liang và cs. (<em>Patterns</em>, 2023): bảy công cụ phát hiện văn bản do AI viết được thử trên 91 bài luận TOEFL của người học không bản ngữ và 88 bài của học sinh lớp 8 ở Mỹ.</p>
+<p><strong>Nó nói gì.</strong> Trung bình 61,3% bài TOEFL bị gán nhãn "do AI viết", dù do người thật viết. Với bài của học sinh lớp 8 bản ngữ, tỷ lệ nhầm khoảng 5%.</p>
+<p><strong>Đừng suy ra.</strong> Rằng các công cụ này vô dụng ở mọi nơi; nghiên cứu thử bảy công cụ phổ biến tại thời điểm 2023. Nhưng đủ để rút ra một quy tắc: kết quả "nghi AI" của một công cụ không phải bằng chứng gian lận, nhất là với bài của người học ngoại ngữ.</p>
+<h1>5. d = 0,72: bằng chứng từ sinh viên Việt Nam</h1>
+<p><strong>Nguồn.</strong> Hoang (2025, <em>AJET</em>): 240 sinh viên năm hai ở bốn trường đại học Việt Nam, 16 tuần, thiết kế bán thực nghiệm có nhóm đối chứng.</p>
+<p><strong>Nó nói gì.</strong> Nhóm luyện nói với công cụ AI (30 phút mỗi ngày, 5 ngày mỗi tuần) tăng điểm nói theo thang IELTS từ 5,43 lên 6,21. Nhóm đối chứng làm các hoạt động nói có cấu trúc tăng từ 5,39 lên 5,68. Chênh lệch giữa hai nhóm là d = 0,72.</p>
+<p><strong>Đừng suy ra.</strong> Rằng kết quả chắc chắn áp dụng cho mọi sinh viên. Việc phân nhóm được mô tả không rõ ràng, mức gắn kết do sinh viên tự báo cáo, thang IELTS có thể không phản ánh giao tiếp ngoài đời, và 16 tuần chưa nói được gì về khả năng giữ lại lâu dài. Đáng chú ý là nhóm đối chứng cũng tiến bộ: AI hơn một phương pháp có cấu trúc chứ không hơn "không làm gì".</p>
+<h1>Hai con số nên đọc chậm</h1>
+<ul>
+<li><p><strong>g = 2,331 cho "kỹ năng ngôn ngữ".</strong> Bản tóm tắt hội nghị AERA 2026 của một tổng hợp 57 nghiên cứu về AI tạo sinh và sinh viên đại học báo cáo tổng thể g = 0,804, riêng nhóm kỹ năng ngôn ngữ g = 2,331, còn siêu nhận thức gần như không đổi. Con số này gấp gần ba lần ngưỡng "lớn" theo quy ước. Mình chưa mở được bài đầy đủ, nên coi nó là ví dụ về một con số cần kiểm tra nguồn gốc, chứ không dùng làm kết luận.</p></li>
+<li><p><strong>95% giảng viên lo ngại.</strong> Khảo sát của AAC&amp;U và Đại học Elon (1.057 giảng viên Mỹ, cuối năm 2025) cho thấy 95% cho rằng AI sẽ làm sinh viên lệ thuộc hơn. Nhưng chính ban tổ chức mô tả đây là khảo sát không mang tính khoa học (không chọn mẫu ngẫu nhiên). Nó đo nỗi lo của người dạy, không đo tác động lên người học.</p></li>
+</ul>
+<h1>Ba câu hỏi trước khi tin một con số</h1>
+<ol type="1">
+<li><p><strong>So với cái gì?</strong> Với không làm gì, với học theo cách cũ, hay với một phương pháp khác có cấu trúc?</p></li>
+<li><p><strong>Đo cái gì, sau bao lâu?</strong> Điểm bài tập có AI hỗ trợ khác điểm thi khi bỏ AI; kết quả sau 2 tuần khác kết quả sau 16 tuần.</p></li>
+<li><p><strong>Công cụ nào, thiết kế ra sao?</strong> "AI" không phải một thứ duy nhất. Một gia sư thiết kế riêng, một chatbot phổ thông và một ứng dụng nhận dạng giọng nói là ba đối tượng khác nhau.</p></li>
+</ol>
+<h1>Kết luận</h1>
+<p>Những con số trên không mâu thuẫn nhau. Chúng cùng chỉ về một hướng: AI giúp học ngoại ngữ khi nó được dùng như người hỏi, người phản hồi và người cùng luyện, còn khi nó làm hộ phần khó nhất thì điểm có thể tăng mà năng lực không tăng. Việc của người học là chọn cách dùng đúng, và việc của người đọc là hỏi ba câu hỏi ở trên trước khi tin hay chia sẻ một con số.</p>
+<p><strong>Trải nghiệm của riêng tôi.</strong> [BẠN ĐIỀN: 3-5 câu kể thật về lần bạn dùng AI để học ngoại ngữ, ví dụ AI sửa đúng điều gì, sai ở đâu, bạn đã kiểm chứng bằng cách nào.]</p>
+<blockquote>
+<p><em>Ghi chú minh bạch:</em> tư liệu ban đầu do ChatGPT, Gemini và Claude tổng hợp; các số liệu trong bài đã được đối chiếu lại với nguồn gốc nêu ở phần tham khảo, trừ mục g = 2,331 chỉ dựa trên bản tóm tắt hội nghị.</p>
+</blockquote>
+<h1>Nguồn tham khảo</h1>
+<ul>
+<li><p>Ngo, T. T.-N., Chen, H. H.-J., &amp; Lai, K. K.-W. (2024). The effectiveness of automatic speech recognition in ESL/EFL pronunciation: A meta-analysis. <em>ReCALL</em>, 36(1), 4–21. https://doi.org/10.1017/S0958344023000113</p></li>
+<li><p>Fan, Y., Tang, L., Le, H., Shen, K., Tan, S., Zhao, Y., Shen, Y., Li, X., &amp; Gašević, D. (2025). Beware of metacognitive laziness: Effects of generative AI on learning motivation, processes, and performance. <em>British Journal of Educational Technology</em>, 56(2), 489–530. https://doi.org/10.1111/bjet.13544 (bản thảo: <a href="https://arxiv.org/pdf/2412.09315">arXiv 2412.09315</a>)</p></li>
+<li><p>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>PNAS</em>, 122(26), e2422633122. https://doi.org/10.1073/pnas.2422633122</p></li>
+<li><p>Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., &amp; Zou, J. (2023). GPT detectors are biased against non-native English writers. <em>Patterns</em>, 4(7), 100779. https://doi.org/10.1016/j.patter.2023.100779</p></li>
+<li><p>Hoang, N. H. (2025). AI for English speaking practice: A study of effectiveness and engagement among Vietnamese university learners. <em>Australasian Journal of Educational Technology</em>, 41(3). <a href="https://ajet.org.au/index.php/AJET/article/download/10050/2185/34379">Liên kết</a></p></li>
+<li><p>Chen &amp; Cheung (2026). Effect of generative AI on undergraduates' learning outcomes: A systematic review and meta-analysis. Tóm tắt hội nghị AERA 2026: <a href="https://convention2.allacademic.com/one/aera/aera26/online_program_direct_link/view_paper/2273358/">liên kết</a></p></li>
+<li><p>Watson, C. E., &amp; Rainie, L. (2026). <em>The AI Challenge: How college faculty assess the present and future of higher education in the age of AI</em>. AAC&amp;U và Elon University. <a href="https://imaginingthedigitalfuture.org/wp-content/uploads/2026/01/Elon-AACU-faculty-AI-survey-full-report-1-21-26.pdf">Báo cáo</a></p></li>
+<li><p>Thông báo rút bài Wang &amp; Fan (2025), <em>Humanities and Social Sciences Communications</em>, 22/4/2026: https://www.nature.com/articles/s41599-026-07310-z; tường thuật: <a href="https://nepc.colorado.edu/node/14336">NEPC</a>.</p></li>
+</ul>
+<p><strong>Phụ lục C: Phiên bản trung gian (Bản 3)</strong></p>
+<p>Dùng AI học ngoại ngữ mà không bị "ru ngủ": kế hoạch 4 tuần cho học sinh, sinh viên</p>
+<p>22/11/2026 · @www · Bản 3 (góc nhìn: hướng dẫn thực hành)</p>
+<p>Có hai cách dùng AI để học ngoại ngữ trông giống hệt nhau từ bên ngoài. Ở cách thứ nhất, bạn nhờ AI làm bài rồi chép lại, điểm tăng nhưng bạn không tiến bộ. Ở cách thứ hai, bạn tự làm trước và dùng AI để soi lỗi, hỏi ngược và kiểm tra. Bài này đưa ra một kế hoạch 4 tuần cho cách thứ hai, kèm câu lệnh (prompt) mẫu và lý do dựa trên nghiên cứu.</p>
+<h1>Ba điều nghiên cứu cho thấy, và vì sao kế hoạch được thiết kế như vậy</h1>
+<ol type="1">
+<li><p><strong>Thiết kế quyết định kết quả.</strong> Trong thí nghiệm ở Thổ Nhĩ Kỳ với gần 1.000 học sinh (môn toán), nhóm dùng chatbot giống ChatGPT làm bài luyện tập tốt hơn 48% nhưng thi thấp hơn nhóm đối chứng 17% khi bỏ AI. Nhóm dùng gia sư biết gợi ý thay vì đưa đáp án thì điểm thi ngang đối chứng (Bastani và cs., 2025). Vì vậy mọi prompt dưới đây đều yêu cầu AI <strong>không đưa đáp án ngay</strong>.</p></li>
+<li><p><strong>Điểm tăng chưa chắc là học được.</strong> Ở 117 sinh viên viết luận tiếng Anh, nhóm dùng ChatGPT tăng điểm nhiều nhất nhưng kiến thức và khả năng vận dụng không hơn nhóm khác (Fan và cs., 2025). Vì vậy tuần 4 có bài tự kiểm tra <strong>không dùng AI</strong>.</p></li>
+<li><p><strong>Luyện nói cần thời gian và người thật.</strong> Tổng hợp về nhận dạng giọng nói trong luyện phát âm cho thấy luyện cùng bạn học hiệu quả hơn luyện một mình (g = 0,89 so với 0,44), và các can thiệp chỉ 1 đến 4 tuần gần như không tạo khác biệt (g = 0,07; Ngo và cs., 2024). Ở Việt Nam, nhóm sinh viên luyện nói với AI mỗi ngày trong 16 tuần tăng điểm nói tốt hơn nhóm đối chứng (Hoang, 2025). Vì vậy kế hoạch này chỉ là <strong>phần khởi động</strong>: 4 tuần để tạo thói quen, rồi cần duy trì lâu hơn.</p></li>
+</ol>
+<h1>Tuần 1: Nói</h1>
+<p><strong>Làm gì.</strong> Mỗi ngày 10 đến 15 phút nhập vai một tình huống thật (gọi món, hỏi đường, phỏng vấn). Mỗi tuần ít nhất một buổi luyện cùng một bạn, rồi so với nhận xét của AI.</p>
+<p><strong>Prompt mẫu.</strong></p>
+<blockquote>
+<p>"Hãy đóng vai nhân viên lễ tân khách sạn. Mình là khách muốn đổi phòng. Chỉ nói tiếng Anh, dùng câu ngắn, trình độ B1. Đừng sửa lỗi trong lúc mình nói. Khi mình gõ END, hãy nêu 3 lỗi quan trọng nhất và cách nói tự nhiên hơn, rồi hỏi mình có muốn thử lại không."</p>
+</blockquote>
+<p><strong>Tránh.</strong> Chỉ đọc theo kịch bản AI viết sẵn. Và đừng coi điểm phát âm của ứng dụng là tuyệt đối: nhận dạng giọng nói có thể kém chính xác với các giọng nói khác nhau, như một nghiên cứu về ELSA Speak ở Việt Nam đã ghi nhận.</p>
+<h1>Tuần 2: Viết</h1>
+<p><strong>Làm gì.</strong> Tự viết bản nháp 100 đến 150 từ trước. Sau đó nhờ AI chỉ lỗi, tự sửa, rồi mới đối chiếu với bản AI gợi ý.</p>
+<p><strong>Prompt mẫu.</strong></p>
+<blockquote>
+<p>"Đây là bài nháp của mình (trình độ B1). Đừng viết lại bài. Hãy đánh dấu tối đa 5 lỗi quan trọng nhất, gọi tên loại lỗi và giải thích ngắn bằng tiếng Việt. Đừng đưa câu sửa; để mình tự sửa rồi gửi lại cho bạn kiểm tra."</p>
+</blockquote>
+<p><strong>Tránh.</strong> Dán đề bài rồi xin cả bài văn. Cũng đừng để bài của bạn mất giọng riêng: nếu câu AI gợi ý nghe "quá chuẩn" so với cách bạn nói, hãy sửa lại bằng chữ của mình. Một nghiên cứu phỏng vấn 14 sinh viên đa ngôn ngữ ghi nhận nỗi lo về "giọng văn AI" này (Daud &amp; Ghosh, 2026).</p>
+<h1>Tuần 3: Từ vựng và ngữ pháp</h1>
+<p><strong>Làm gì.</strong> Xin ví dụ, rồi tự đặt câu. Ôn lại sau 2 ngày và sau 1 tuần. Khi AI giải thích một quy tắc lạ, đối chiếu với từ điển hoặc giáo trình.</p>
+<p><strong>Prompt mẫu.</strong></p>
+<blockquote>
+<p>"Dạy mình từ 'reluctant' bằng 3 câu ví dụ ở mức B1. Sau đó đưa 3 câu có chỗ trống để mình tự điền, và chỉ cho đáp án sau khi mình trả lời. Nếu mình sai, hãy gợi ý chứ đừng nói luôn đáp án."</p>
+</blockquote>
+<p><strong>Tránh.</strong> Xin một danh sách 50 từ rồi cất đi. Và nhớ rằng chatbot có thể trả lời tự tin nhưng sai, nên với nghĩa, cách dùng và ví dụ, hãy kiểm tra lại bằng một từ điển đáng tin.</p>
+<h1>Tuần 4: Tự kiểm tra không dùng AI</h1>
+<p><strong>Làm gì.</strong> Viết 150 từ về một chủ đề bất kỳ và nói 1 phút (ghi âm) mà không mở AI. So với bài nói ở tuần 1 và bài viết ở tuần 2. Chỉ sau đó mới nhờ AI nhận xét.</p>
+<p><strong>Prompt mẫu (sau khi đã làm xong).</strong></p>
+<blockquote>
+<p>"Đây là bài viết mình làm không dùng AI. Hãy so với bài nháp tuần 2 của mình (đính kèm) và nêu 2 điểm đã tiến bộ, 2 lỗi lặp lại. Đừng viết lại bài."</p>
+</blockquote>
+<p><strong>Ý nghĩa.</strong> Nếu bài không dùng AI kém hơn hẳn bài có AI, đó là dấu hiệu bạn đang dựa vào công cụ nhiều hơn mức nên có. Hãy giảm phần AI làm hộ và tăng phần bạn tự làm.</p>
+<h1>Ba lưu ý ngoài việc học</h1>
+<ul>
+<li><p><strong>Bài nộp.</strong> Nếu trường có quy định về dùng AI, hãy làm theo và khai báo khi cần. Công cụ phát hiện AI có thể gán nhãn sai cho người học ngoại ngữ: trong một nghiên cứu, trung bình 61,3% bài TOEFL do người thật viết bị gán nhãn là do AI (Liang và cs., 2023). Vì vậy hãy giữ lại các bản nháp và lịch sử chỉnh sửa để chứng minh quá trình làm bài của mình.</p></li>
+<li><p><strong>Dữ liệu cá nhân.</strong> Đừng nhập thông tin cá nhân, tài liệu mật hay dữ liệu nhạy cảm của người khác vào công cụ AI. UNESCO (2023) kêu gọi bảo vệ dữ liệu cá nhân khi dùng AI tạo sinh trong giáo dục.</p></li>
+<li><p><strong>Con số "đẹp".</strong> Một phân tích tổng hợp từng được trích dẫn rộng về ChatGPT và việc học đã bị tạp chí rút ngày 22/4/2026. Khi thấy một con số lớn, hãy hỏi nó đo ở nhóm nào, trong bao lâu, so với cái gì.</p></li>
+</ul>
+<h1>Danh sách tự kiểm tra</h1>
+<table>
+
+<thead>
+<tr>
+<th><strong>Câu hỏi</strong></th>
+<th><strong>Có / Chưa</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mình có tự làm bản nháp hoặc bài nói trước khi hỏi AI không?</td>
+<td></td>
+</tr>
+<tr>
+<td>Mình có yêu cầu AI gợi ý thay vì đưa đáp án không?</td>
+<td></td>
+</tr>
+<tr>
+<td>Mình có kiểm tra lại điều lạ bằng từ điển hoặc giáo trình không?</td>
+<td></td>
+</tr>
+<tr>
+<td>Mình có ôn lại sau vài ngày mà không nhìn đáp án không?</td>
+<td></td>
+</tr>
+<tr>
+<td>Mình có làm một bài không dùng AI để biết mình thực sự đang ở đâu không?</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h1>Kết luận</h1>
+<p>AI là một công cụ luyện tập rất tốt khi nó hỏi bạn, nghe bạn và chỉ ra lỗi của bạn. Nó là cái nạng khi nó làm hộ phần khó nhất. Kế hoạch 4 tuần này không hứa hẹn kết quả cụ thể nào; nó chỉ giúp bạn xây thói quen để phần lớn công việc vẫn là của bạn.</p>
+<p><strong>Trải nghiệm của riêng tôi.</strong> [BẠN ĐIỀN: 3-5 câu kể thật về lần bạn thử một trong các prompt trên: AI làm đúng điều gì, sai ở đâu, bạn đã kiểm chứng bằng cách nào.]</p>
+<blockquote>
+<p><em>Ghi chú minh bạch:</em> tư liệu ban đầu do ChatGPT, Gemini và Claude tổng hợp; các số liệu trong bài đã được đối chiếu lại với nguồn gốc nêu ở phần tham khảo. Các prompt mẫu là gợi ý của người viết, chưa được kiểm nghiệm trong một nghiên cứu nào.</p>
+</blockquote>
+<h1>Nguồn tham khảo</h1>
+<ul>
+<li><p>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>PNAS</em>, 122(26), e2422633122. https://doi.org/10.1073/pnas.2422633122</p></li>
+<li><p>Fan, Y., Tang, L., Le, H., Shen, K., Tan, S., Zhao, Y., Shen, Y., Li, X., &amp; Gašević, D. (2025). Beware of metacognitive laziness: Effects of generative AI on learning motivation, processes, and performance. <em>British Journal of Educational Technology</em>, 56(2), 489–530. https://doi.org/10.1111/bjet.13544 (bản thảo: <a href="https://arxiv.org/pdf/2412.09315">arXiv 2412.09315</a>)</p></li>
+<li><p>Ngo, T. T.-N., Chen, H. H.-J., &amp; Lai, K. K.-W. (2024). The effectiveness of automatic speech recognition in ESL/EFL pronunciation: A meta-analysis. <em>ReCALL</em>, 36(1), 4–21. https://doi.org/10.1017/S0958344023000113</p></li>
+<li><p>Hoang, N. H. (2025). AI for English speaking practice: A study of effectiveness and engagement among Vietnamese university learners. <em>Australasian Journal of Educational Technology</em>, 41(3). <a href="https://ajet.org.au/index.php/AJET/article/download/10050/2185/34379">Liên kết</a></p></li>
+<li><p>Nguyen, T. S., Nguyen, T. D. T., Hoang, N. Q. N., &amp; Do, T. K. H. How AI-powered voice recognition has supported pronunciation competence among EFL university learners. <em>CALL-EJ</em>. https://doi.org/10.54855/callej.252634</p></li>
+<li><p>Daud, S., &amp; Ghosh, S. (2026). Generative AI and academic self-confidence: Understanding how AI tools influence English learning motivation among multilingual and international students. <em>Proceedings of AAAI/ACM AIES 2026</em>. <a href="https://ojs.aaai.org/index.php/AIES/article/download/43179/50739/47285">Liên kết</a></p></li>
+<li><p>Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., &amp; Zou, J. (2023). GPT detectors are biased against non-native English writers. <em>Patterns</em>, 4(7), 100779. https://doi.org/10.1016/j.patter.2023.100779</p></li>
+<li><p>UNESCO (2023). <em>Guidance for generative AI in education and research</em>, qua bản tin <a href="https://news.un.org/en/story/2023/09/1140477">UN News</a>.</p></li>
+<li><p>Thông báo rút bài Wang &amp; Fan (2025), <em>Humanities and Social Sciences Communications</em>, 22/4/2026: https://www.nature.com/articles/s41599-026-07310-z; tường thuật: <a href="https://nepc.colorado.edu/node/14336">NEPC</a>.</p></li>
+</ul>
+</template>
+<template id="rp6"><p><strong>BÁO CÁO: SỬ DỤNG AI CÓ TRÁCH NHIỆM VÀ ĐẠO ĐỨC TRONG HỌC TẬP, NGHIÊN CỨU</strong></p>
+<p>Học phần: Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo (VNU1001)</p>
+<p>Sinh viên thực hiện: Nguyễn Đình Nghĩa – MSV: 26002820 - HUS</p>
+<p>Sinh viên được dùng trí tuệ nhân tạo (AI) như công cụ hỗ trợ, nhưng phải trung thực, khai báo khi được yêu cầu và tự chịu trách nhiệm về sản phẩm. Báo cáo áp dụng đúng nguyên tắc đó khi tổng hợp chính sách với sự hỗ trợ của Claude.</p>
+<h2>I. Nghiên cứu chính sách của nhà trường</h2>
+<p>Tôi chưa tìm thấy văn bản riêng của HUS về việc sinh viên dùng AI. Phần này phân tích khung quốc gia và ĐHQGHN (đơn vị chủ quản của HUS), rồi so sánh với hai trường có quy định công khai.</p>
+<h3>I.1. Khung pháp lý quốc gia</h3>
+<ul>
+<li><p><strong>Thông tư 49/2026/TT-BGDĐT</strong> (ký 30/6/2026, hiệu lực 15/8/2026) là quy định đầu tiên của Bộ GD&amp;ĐT về dùng AI trong đào tạo và nghiên cứu [1, 2, 4]; Thông tư lấy <strong>Luật Trí tuệ nhân tạo</strong> (134/2025/QH15, hiệu lực 1/3/2026) làm một căn cứ ban hành [1, 2].</p></li>
+<li><p>AI chỉ là công cụ hỗ trợ; người học được dùng AI nhưng phải chịu trách nhiệm về tính trung thực, chính xác của sản phẩm do mình tạo ra [3]. Thông tư nêu sáu nhóm vi phạm liêm chính: (1) gian lận bằng công nghệ, kể cả AI; (2) sao chép, đạo văn, dùng tài liệu hoặc dữ liệu trái phép; (3) giả mạo hoặc làm sai lệch dữ liệu; (4) nhờ người khác làm hộ hoặc làm hộ người khác; (5) không công bố, hoặc công bố thiếu, việc dùng AI khi có yêu cầu; (6) vi phạm liêm chính khác [3].</p></li>
+<li><p>Mỗi cơ sở giáo dục phải ban hành quy định nội bộ và bộ quy tắc ứng xử về AI [4].</p></li>
+</ul>
+<h3>I.2. ĐHQGHN và HUS</h3>
+<ul>
+<li><p><strong>ĐHQGHN</strong> chọn hướng trang bị năng lực: QĐ 3499/QĐ-ĐHQGHN (7/7/2025) đưa học phần bắt buộc <em>Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo</em> (VNU1001) cho sinh viên chính quy từ khóa 2025, có nội dung về liêm chính học thuật và đạo đức số [5].</p></li>
+<li><p><strong>HUS:</strong> tôi chưa thấy văn bản riêng cho sinh viên trên website HUS và ĐHQGHN (chưa thấy không có nghĩa là không có); tài liệu liên quan duy nhất là thông báo tập huấn AI cho giảng viên và nghiên cứu viên, lớp tổ chức ngày 28/5/2026 [6]. Mức được phép ở HUS cần xác nhận với giảng viên từng học phần.</p></li>
+</ul>
+<h3>I.3. So sánh với hai trường có quy định công khai</h3>
+<table>
+
+<thead>
+<tr>
+<th><strong>Tiêu chí</strong></th>
+<th><strong>ULIS, ĐHQGHN (khóa luận tốt nghiệp, 15/7/2025) [7]</strong></th>
+<th><strong>ĐH Mở TP.HCM (đề tài nghiên cứu khoa học sinh viên, 4/9/2025) [8]</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cho dùng AI khi nào</td>
+<td>Chỉ để tóm tắt tài liệu nghiên cứu hoặc giải thích khung lý thuyết; các phần khác không được dùng</td>
+<td>Chỉ khi giảng viên hướng dẫn đồng ý; giảng viên chọn một trong ba mức: không cho phép, cho phép trong tình huống cụ thể, khuyến khích</td>
+</tr>
+<tr>
+<td>Khai báo</td>
+<td>Ghi công cụ, mục đích và mức rà soát vào phụ lục khóa luận</td>
+<td>Khai báo công cụ, phiên bản, cách dùng, prompt (câu lệnh đưa cho AI); lưu lại prompt và câu trả lời</td>
+</tr>
+<tr>
+<td>Ngưỡng</td>
+<td>Từ 25% AI trở lên: giảng viên hướng dẫn chấm theo đánh giá chuyên môn</td>
+<td>AI không quá 20% nội dung; không trích dẫn AI như một nguồn</td>
+</tr>
+<tr>
+<td>Xử lý</td>
+<td>Dùng nội dung AI mà không trích dẫn đầy đủ bị coi là đạo văn</td>
+<td>Có bằng chứng rõ ràng thì báo cáo xếp loại không đạt, kết quả (nếu có) bị hủy</td>
+</tr>
+</tbody>
+</table>
+<p>Cả hai trường cho dùng AI có điều kiện và đều yêu cầu khai báo; khác biệt là ULIS giới hạn theo loại nội dung, còn ĐH Mở TP.HCM giới hạn theo tỷ lệ.</p>
+<h3>I.4. Nhận định cá nhân</h3>
+<ul>
+<li><p>ĐHQGHN dạy năng lực trước là hợp lý vì cấm đoán khó thực thi, nhưng ranh giới được hay không nằm ở từng trường và từng học phần, nên sinh viên HUS phải chủ động hỏi và tự khai báo.</p></li>
+<li><p>Cả hai trường đặt ngưỡng (25%, 20%), nhưng ĐH Mở TP.HCM thừa nhận kết quả phần mềm dò AI chỉ mang tính tham khảo [8]. Tôi cho rằng minh bạch quá trình (khai báo, lưu prompt) công bằng và kiểm chứng được hơn một con số; đó là cách tôi làm ở Phần II.</p></li>
+</ul>
+<h2>II. Thực hiện nhiệm vụ học tập với AI</h2>
+<p><strong>Nhiệm vụ:</strong> tổng hợp và so sánh chính sách về dùng AI trong học tập (Phần I), dùng Claude để tìm nguồn, đọc và soạn bản nháp, rồi đối chiếu lại với văn bản gốc. Nhật ký dưới đây chỉ ghi những gì đã xảy ra trong phiên làm việc này.</p>
+<h3>II.1. Nhật ký prompt và đầu ra</h3>
+<table>
+
+<thead>
+<tr>
+<th><strong>Lượt</strong></th>
+<th><strong>Prompt</strong></th>
+<th><strong>Đầu ra của AI</strong></th>
+<th><strong>Đánh giá và xử lý</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tôi gửi ảnh đề bài, rubric và báo cáo thực hành trước, kèm câu: “hãy lập cho mình một bài báo cáo dựa trên nội dung và bố cục được đưa” (gửi lại sau khi phiên bị gián đoạn)</td>
+<td>Phân tích đề, lập bố cục năm phần theo rubric, tìm và đọc các nguồn chính sách, soạn bản nháp đầu</td>
+<td>Đối chiếu bố cục với năm yêu cầu của đề. Họ tên và mã sinh viên lấy từ báo cáo thực hành trước, tôi phải xác nhận lại</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Claude tự giao một tác tử độc lập rà soát bản nháp (tóm lược: đối chiếu từng khẳng định với nguồn, tìm chỗ thiếu nguồn, kiểm tra độ dài). Đây không phải prompt của tôi</td>
+<td>Danh sách lỗi: hai khẳng định không có nguồn; lẫn ngày tổ chức lớp tập huấn của HUS với ngày đăng thông báo; nêu “sáu nhóm” vi phạm nhưng chỉ liệt kê năm; diễn đạt về Luật AI quá mức; bảng so sánh lệch phạm vi</td>
+<td>Mở lại nguồn để xác minh từng lỗi. Xóa hai khẳng định không kiểm chứng được, sửa ngày, bổ sung nhóm vi phạm thứ sáu, thêm ULIS vào bảng so sánh</td>
+</tr>
+</tbody>
+</table>
+<h3>II.2. Đánh giá, chỉnh sửa và tích hợp</h3>
+<ul>
+<li><p><strong>Đánh giá:</strong> AI nhanh ở việc tìm nguồn và dựng khung, nhưng bản nháp có những lỗi nghe vẫn hợp lý (ngày tháng lẫn, số nhóm không khớp, khẳng định không nguồn); chúng lộ ra nhờ lượt rà soát độc lập và việc mở lại nguồn gốc.</p></li>
+<li><p><strong>Chỉnh sửa và tích hợp:</strong> sửa các lỗi ở bảng trên, đánh số nguồn [n], tách rõ nội dung văn bản với nhận định của tôi; lỗi thật gặp ở đây làm ví dụ cho mục III.2 và nguyên tắc 3 ở Phần IV.</p></li>
+<li><p><strong>Còn hạn chế:</strong> chưa đọc toàn văn Thông tư 49 (chỉ trích đoạn và bài báo) và các điều khoản gian lận, đạo văn trong QĐ 3626/QĐ-ĐHQGHN, nên chưa phân tích chế tài áp dụng cho sinh viên HUS.</p></li>
+<li><p><strong>[Sinh viên điền trước khi nộp]</strong> Phần tôi tự kiểm tra, sửa hoặc viết lại: …</p></li>
+</ul>
+<h3>II.3. Khai báo sử dụng AI</h3>
+<p>Công cụ: Claude (Anthropic), bản Sonnet 5.5 khi hoàn thiện. Mục đích: tìm và đọc nguồn, soạn toàn bộ văn bản, dựng infographic bằng HTML. Rà soát: một lượt rà soát độc lập bằng AI, đối chiếu lại nguồn gốc (mục II.2) và phần tự rà soát của tôi ở trên. AI soạn phần lớn văn bản, nhiều hơn các ngưỡng 20–25% ở mục I.3; tôi khai báo đầy đủ để giảng viên quyết định và sẽ làm theo hướng dẫn của giảng viên.</p>
+<h2>III. Phân tích các vấn đề đạo đức</h2>
+<p>Ba vấn đề dưới đây nối thành một chuỗi, được tóm tắt ở mục III.4.</p>
+<h3>III.1. Ranh giới giữa hỗ trợ hợp lý và gian lận học thuật</h3>
+<p>Thông tư 49 cho phép dùng AI hỗ trợ, nhưng coi việc dùng AI để gian lận, và việc không công bố (hoặc công bố thiếu) khi quy định yêu cầu, là vi phạm [3]. Để tự kiểm tra ranh giới, tôi đặt bốn câu hỏi trước khi nộp: (1) Ý tưởng và lập luận chính có phải của tôi không? (2) Tôi giải thích lại được mà không cần AI không? (3) Số liệu, trích dẫn đã đối chiếu nguồn gốc chưa? (4) Tôi đã khai báo công cụ và cách dùng chưa?</p>
+<ul>
+<li><p><strong>Hỗ trợ hợp lý:</strong> nhờ AI giải thích khái niệm khó, gợi ý dàn ý rồi tự viết, hoặc kiểm tra lại lời giải mình đã tự làm.</p></li>
+<li><p><strong>Vùng xám (hỏi giảng viên và khai báo):</strong> nhờ AI diễn đạt lại đoạn văn mình viết, hoặc tóm tắt tài liệu dài. Hải và Nam (2026) mô tả sinh viên đang ở “vùng xám” nhận thức: biết nộp bài AI viết chưa kiểm tra là vi phạm nhưng chưa rõ ranh giới [10]; cách chia ba mức và các ví dụ là của tôi.</p></li>
+<li><p><strong>Gian lận:</strong> nộp bài do AI viết sẵn, nhờ AI làm hộ bài kiểm tra, dùng AI để bịa dữ liệu hoặc tài liệu tham khảo.</p></li>
+</ul>
+<h3>III.2. Quyền sở hữu trí tuệ và trích dẫn</h3>
+<p>AI không phải nguồn tài liệu: ĐH Mở TP.HCM cấm trích dẫn AI như một nguồn vì thông tin có thể sai [8]; theo VnEconomy, hướng dẫn của Bộ KH&amp;CN (QĐ 2557/QĐ-BKHCN, 25/5/2026) cấm dùng AI tạo dữ liệu giả hoặc tài liệu tham khảo không có thật [9]; ULIS coi nội dung AI không trích dẫn đầy đủ là đạo văn [7]. Từ đó tôi rút ra ba rủi ro: (a) “ảo giác” của AI, tức số hiệu, số liệu, tài liệu nghe hợp lý nhưng không có thật [10]; (b) đạo văn từ AI [7, 10]; (c) lộ dữ liệu cá nhân, nhạy cảm hoặc của bên thứ ba khi đưa vào AI công cộng [10]. Rủi ro (a) đã xảy ra khi soạn báo cáo này: bản nháp của AI lẫn ngày tổ chức lớp tập huấn của HUS với ngày đăng thông báo, và chỉ được phát hiện khi mở lại nguồn (Phần II).</p>
+<p>Về quyền sở hữu, các văn bản tôi đọc không quy định quyền đối với nội dung do AI tạo ra. Tôi coi AI là công cụ: người đứng tên và chịu trách nhiệm về nội dung, trích dẫn và bản quyền của tài liệu gốc là tôi, nên cần truy về tài liệu gốc và trích dẫn tài liệu gốc.</p>
+<h3>III.3. Tác động đến quá trình học và phát triển kỹ năng</h3>
+<p>Theo nghiên cứu AI Ready ASEAN (ASEAN Foundation và Google.org), được Hải và Nam dẫn dưới dạng kết quả ban đầu, 89,3% sinh viên Việt Nam đã dùng AI tạo sinh nhưng chỉ khoảng một phần tư được đào tạo chính thức về AI [10]. Theo tôi, dùng nhiều mà ít được hướng dẫn dễ dẫn đến phó mặc tư duy cho AI; với toán và vật lý, đọc lời giải do AI viết chưa chắc là biết giải, vì kỹ năng hình thành khi tự giải. Tiêu chí của tôi: AI chỉ có lợi khi sau đó tôi làm được nhiều việc hơn, kể cả khi không còn AI. Hai nhận định này là của cá nhân tôi, không phải kết quả đo lường.</p>
+<h3>III.4. Mối liên hệ giữa ba vấn đề</h3>
+<p>Chuỗi lập luận của tôi: phó mặc tư duy cho AI (III.3) làm mất khả năng tự kiểm chứng; không kiểm chứng thì dễ nhận thông tin bịa và trích dẫn sai (III.2); và khi đã nộp kết quả chưa kiểm chứng, người dùng dễ ngại khai báo, rơi vào vi phạm liêm chính (III.1). Sáu nguyên tắc ở Phần IV chặn từng mắt xích này.</p>
+<h2>IV. Bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm</h2>
+<p>Sáu nguyên tắc dưới đây là cam kết của tôi khi dùng AI; cột cuối cho biết mỗi nguyên tắc chặn mắt xích nào trong chuỗi ở mục III.4.</p>
+<table>
+
+<thead>
+<tr>
+<th><strong>#</strong></th>
+<th><strong>Nguyên tắc</strong></th>
+<th><strong>Cách thực hiện (kiểm tra được)</strong></th>
+<th><strong>Chặn mắt xích</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tự nghĩ trước, hỏi AI sau</td>
+<td>Viết dàn ý hoặc lời giải nháp của mình trước; dùng AI để phản biện, không để khởi tạo</td>
+<td>Phó mặc tư duy (III.3)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Hiểu rồi mới nộp</td>
+<td>Tắt AI và tự giải thích lại kết quả bằng lời của mình; không giải thích được thì coi như chưa học xong</td>
+<td>Mất khả năng tự kiểm chứng (III.3)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Kiểm chứng trước khi tin</td>
+<td>Số liệu, số hiệu, ngày tháng, trích dẫn đều mở nguồn gốc để đối chiếu; không tìm được nguồn thì bỏ. Ví dụ: lỗi ngày thông báo của HUS ở Phần II</td>
+<td>Thông tin bịa, trích dẫn sai (III.2)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Trích dẫn nguồn gốc, không trích dẫn AI</td>
+<td>Tài liệu tham khảo là văn bản gốc; AI chỉ xuất hiện trong phần khai báo công cụ</td>
+<td>Đạo văn, trích dẫn sai (III.2)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Khai báo trung thực</td>
+<td>Ghi công cụ, phiên bản, mục đích; lưu prompt và câu trả lời. Phép thử: ngại kể với giảng viên cách mình dùng AI thì đừng dùng cách đó (Hải và Nam [10])</td>
+<td>Không khai báo, vi phạm liêm chính (III.1)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Hỏi trước, bảo vệ dữ liệu</td>
+<td>Chưa rõ mức cho phép thì hỏi giảng viên; không đưa dữ liệu cá nhân, đề thi, tài liệu chưa công bố vào AI công cộng</td>
+<td>Vùng xám (III.1), lộ dữ liệu (III.2)</td>
+</tr>
+</tbody>
+</table>
+<h2>Kết luận và nguồn tham khảo</h2>
+<p>Khung pháp lý đã rõ ở cấp quốc gia (Thông tư 49/2026), nhưng mức cho phép cụ thể còn nằm ở từng học phần. Trong khoảng trống đó, minh bạch, kiểm chứng và tự chịu trách nhiệm là nguyên tắc an toàn nhất của người học.</p>
+<p><strong>Nguồn tham khảo</strong> (số thứ tự khớp với các chỉ mục [n] trong bài):</p>
+<ol type="1">
+<li><p><a href="https://www.vietnamplus.vn/bo-gd-dt-ban-hanh-quy-dinh-ve-su-dung-ai-trong-dao-tao-nghien-cuu-khoa-hoc-post1121996.vnp">VietnamPlus: Bộ GD-ĐT ban hành quy định về sử dụng AI trong đào tạo, nghiên cứu khoa học</a> (3/7/2026)</p></li>
+<li><p><a href="https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Circular-49-2026-TT-BGDDT-application-of-technology-in-higher-education-and-vocational-education-715216.aspx">Thư viện Pháp luật: Thông tư 49/2026/TT-BGDĐT (30/6/2026)</a></p></li>
+<li><p><a href="https://daibieunhandan.vn/6-hanh-vi-vi-pham-khi-dung-ai-trong-hoc-tap-nghien-cuu-khoa-hoc-10422783.html">Báo Đại biểu Nhân dân: 6 hành vi vi phạm khi dùng AI trong học tập, nghiên cứu khoa học</a> (7/7/2026)</p></li>
+<li><p><a href="https://giaoduc.net.vn/co-so-giao-duc-phai-ban-hanh-quy-tac-ung-xu-ve-su-dung-ai-trong-dao-tao-nckh-post261103.gd">Giáo dục Việt Nam: Cơ sở giáo dục phải ban hành quy tắc ứng xử về sử dụng AI trong đào tạo, NCKH</a> (5/7/2026)</p></li>
+<li><p><a href="https://cdnportal.vnu.edu.vn/data/0/documents/2025/08/12/upload_9/403-p13-15.pdf">Bản tin ĐHQGHN số 403 (2025): Sinh viên ĐHQGHN sẽ học AI và công nghệ số từ năm thứ nhất</a></p></li>
+<li><p><a href="https://hus.vnu.edu.vn/thong-bao/thong-bao-chung/thong-bao-to-chuc-lop-tap-huan-su-dung-ai-phuc-vu-cong-tac-dao-tao-145658">HUS: Thông báo tổ chức lớp tập huấn sử dụng AI phục vụ công tác đào tạo</a></p></li>
+<li><p><a href="https://student.ulis.vnu.edu.vn/files/uploads/2026/09/3559_Quy-dinh-kiem-soat-va-xu-ly-dao-van-doi-voi-sinh-vien-lam-KLTN.pdf">Trường ĐH Ngoại ngữ, ĐHQGHN: Quy định kiểm soát và xử lý đạo văn đối với sinh viên làm khóa luận tốt nghiệp (15/7/2025)</a></p></li>
+<li><p><a href="https://htqlkh.ou.edu.vn/api/upload/hcmcou-ffMI35CSF-Huong%20dan%20AI%20cho%20SVNCKH.pdf">Trường ĐH Mở TP.HCM: Thông báo 282/TB-HTQLKH (4/9/2025) về quy tắc sử dụng AI tạo sinh trong đề tài NCKH sinh viên</a></p></li>
+<li><p><a href="https://vneconomy.vn/ban-hanh-khung-nguyen-tac-toan-dien-ve-liem-chinh-khoa-hoc.htm">VnEconomy: Ban hành khung nguyên tắc toàn diện về liêm chính khoa học</a></p></li>
+<li><p><a href="https://tcgd.tapchigiaoduc.edu.vn/index.php/tapchi/article/download/6152/1517/9266">Nguyễn Duy Hải, Tô Hồng Nam (2026), Sử dụng trí tuệ nhân tạo có đạo đức và trách nhiệm, Tạp chí Giáo dục 26(11), 15–21</a></p></li>
+</ol>
+<p>Ghi chú: Thông tư 49 (nguồn 2) chỉ đọc được trích đoạn, nên phần về Thông tư còn dựa vào nguồn 1, 3, 4; QĐ 3499 đọc qua nguồn 5; QĐ 2557 đọc qua nguồn 9; các nguồn còn lại đã mở và đọc trực tiếp.</p>
+<h2>V. Infographic</h2>
+<p><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-8b4f2440.jpg"></p>
+<p><em>Hình 1. Sử dụng AI có trách nhiệm trong học thuật: ba màu của việc dùng AI (III.1), sáu nguyên tắc (Phần IV) và bốn câu hỏi trước khi nộp.</em></p>
+</template>
+<template id="rp7"><p><strong>BÁO CÁO TỔNG QUAN TÀI LIỆU KHOA HỌC BẰNG CÔNG CỤ AI (CONSENSUS VÀ ELICIT)</strong></p>
+<p>Chủ đề: Ứng dụng của graphene trong pin lithium-ion</p>
+<p>Sinh viên thực hiện: Nguyễn Đình Nghĩa – MSV: 26002820 - HUS</p>
+<p>Bước 1: Lựa chọn chủ đề và câu hỏi nghiên cứu</p>
+<p>Chủ đề được chọn: <strong>Ứng dụng của graphene trong pin lithium-ion (lĩnh vực Khoa học vật liệu – Kỹ thuật).</strong></p>
+<p>Câu hỏi nghiên cứu: <strong>Graphene cải thiện dung lượng pin lithium-ion ở mức nào?</strong></p>
+<p>Lý do chọn: pin lithium-ion được dùng rộng rãi trong thiết bị di động, xe điện và lưu trữ năng lượng; graphene thường được giới thiệu là vật liệu giúp tăng dung lượng nên cần kiểm chứng bằng số liệu định lượng từ các nghiên cứu.</p>
+<ul>
+<li><p><strong>Nội dung:</strong> (1) graphene làm phụ gia dẫn điện cho cathode; (2) graphene làm vật liệu anode (thuần hoặc pha với graphite); (3) graphene làm khung composite với Si, Sn và oxide kim loại.</p></li>
+<li><p><strong>Giới hạn:</strong> chỉ xét dung lượng và mật độ năng lượng (mAh/g, mAh/cm³, Wh/L); tài liệu tiếng Anh; độ bền chu kỳ, an toàn và chi phí chỉ nhắc đến khi liên quan.</p></li>
+<li><p><strong>Tính thách thức:</strong> mức tăng dung lượng phụ thuộc vào vai trò của graphene và cách đo (half-cell hay full cell), nên phải đối chiếu nhiều nghiên cứu thay vì dựa vào một con số.</p></li>
+</ul>
+<p>Bước 2: Tìm kiếm bài báo bằng Consensus và Elicit</p>
+<p>Câu hỏi nghiên cứu được nhập vào cả hai công cụ AI:</p>
+<ul>
+<li><p><strong>Consensus:</strong> thực hiện 4 lượt tìm kiếm, đọc 104 bài và trích dẫn 38 bài. Consensus Meter tổng hợp 19 nghiên cứu trả lời trực tiếp câu hỏi: 84% (16 bài) khẳng định có cải thiện, 11% (2 bài) kết quả trái chiều, 5% (1 bài) cho rằng không. Danh sách 38 bài được xuất ra file CSV (tên bài, kết luận chính, năm, tạp chí, tác giả).</p></li>
+<li><p><strong>Elicit (chế độ Fastest):</strong> đọc toàn văn 2 bài và chỉ đọc tóm tắt 8 bài vì không truy xuất được toàn văn; câu trả lời dẫn 3 nguồn (Cheng và cộng sự, 2017; Vadivel và cộng sự, 2020; Hassoun và cộng sự, 2014).</p></li>
+</ul>
+<table>
+
+<tbody>
+<tr>
+<td><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-60100e71.jpg"></td>
+<td></td>
+<td><img alt="Hình minh họa trong báo cáo" loading="lazy" src="assets/anh-64925028.jpg"></td>
+</tr>
+<tr>
+<td><em>Hình 1: Kết quả tìm kiếm và Consensus Meter trên Consensus</em></td>
+<td></td>
+<td><em>Hình 2: Kết quả tìm kiếm trên Elicit</em></td>
+</tr>
+</tbody>
+</table>
+<p>Bước 3: Lựa chọn 6 bài báo phù hợp nhất</p>
+<p>Từ 38 bài do Consensus trả về, đã chọn <strong>6 bài</strong> (vượt yêu cầu tối thiểu 5 bài) theo ba tiêu chí: có số liệu định lượng về dung lượng hoặc mật độ năng lượng; đăng trên tạp chí khoa học có bình duyệt; và đại diện cho các vai trò khác nhau của graphene, kèm một bài tổng quan phê bình để kiểm tra độ tin cậy của số liệu.</p>
+<ul>
+<li><p><strong>Phụ gia cathode (2 bài):</strong> Wang, Shen và Yi (2019); Setyawati và cộng sự (2024).</p></li>
+<li><p><strong>Anode graphite pha graphene (1 bài):</strong> Esteve-Adell và cộng sự (2022).</p></li>
+<li><p><strong>Composite Si–graphene (2 bài):</strong> Son và cộng sự (2015); Ni và cộng sự (2024).</p></li>
+<li><p><strong>Bài tổng quan phê bình (1 bài):</strong> Raccichini và cộng sự (2017).</p></li>
+</ul>
+<p>Bước 4: Trích xuất thông tin từ từng bài</p>
+<p>Với mỗi bài, thông tin được trích xuất từ phần tóm tắt và số liệu do Consensus và Elicit cung cấp, gồm 5 nội dung:</p>
+<ul>
+<li><p><strong>Phương pháp / vai trò của graphene:</strong> graphene được dùng làm phụ gia, vật liệu anode hay khung composite.</p></li>
+<li><p><strong>Điều kiện thử nghiệm:</strong> hàm lượng graphene, loại điện cực, loại cell và số chu kỳ (thay cho “số lượng mẫu” vì đây là nghiên cứu vật liệu).</p></li>
+<li><p><strong>Kết quả chính:</strong> giá trị dung lượng hoặc mật độ năng lượng đo được.</p></li>
+<li><p><strong>Mức cải thiện:</strong> phần trăm (hoặc số lần) tăng so với đối chứng.</p></li>
+<li><p><strong>Hạn chế:</strong> điều kiện làm giảm giá trị thực tế của kết quả.</p></li>
+</ul>
+<p>Bước 5: Bảng so sánh và nhận xét tổng hợp</p>
+<p>Kết quả trích xuất của 6 bài được tổng hợp ở Bảng 1 (trang sau). Một số nhận xét chính:</p>
+<ul>
+<li><p>Phần lớn nghiên cứu ủng hộ giả thuyết graphene làm tăng dung lượng (84% trong 19 nghiên cứu theo Consensus Meter), nhưng đây không phải kết luận tuyệt đối vì vẫn có kết quả trái chiều và phủ định.</p></li>
+<li><p>Mức tăng phụ thuộc vào vai trò của graphene: khoảng <strong>5–30%</strong> khi là phụ gia dẫn điện hoặc pha vào graphite (trong bảng: +17,5% đến +29,5%); mức tăng lớn hơn, khoảng <strong>1,3–2 lần</strong> ở cấp điện cực hoặc full cell, chỉ xuất hiện khi graphene là khung composite cho Si hoặc Sn (Son và cộng sự, 2015: ≈1,8 lần về mật độ năng lượng thể tích).</p></li>
+<li><p>Hàm lượng graphene tối ưu thường thấp (khoảng 0,5–3 wt% ở cathode, ~10 wt% ở anode graphite); thêm nhiều hơn không làm dung lượng cao hơn.</p></li>
+<li><p>Hai công cụ bổ sung cho nhau: Consensus mạnh ở tổng hợp định lượng và mức đồng thuận; Elicit thận trọng hơn khi phân biệt dung lượng của vật liệu anode (có thể tới ~1.500 mAh/g) với dung lượng của cả pin, đồng thời cho biết rõ chỉ đọc toàn văn 2 bài.</p></li>
+</ul>
+<p><em>Bảng 1: So sánh 6 bài báo về vai trò của graphene đối với dung lượng pin lithium-ion</em></p>
+<table>
+
+<thead>
+<tr>
+<th><strong>STT</strong></th>
+<th><strong>Bài báo (tác giả, năm, tạp chí)</strong></th>
+<th><strong>Phương pháp / vai trò của graphene</strong></th>
+<th><strong>Điều kiện thử nghiệm</strong></th>
+<th><strong>Kết quả chính</strong></th>
+<th><strong>Mức cải thiện</strong></th>
+<th><strong>Hạn chế</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Wang, Shen và Yi (2019), <em>Carbon</em></td>
+<td>Graphene bóc tách pha lỏng làm phụ gia dẫn điện cho cathode LFP</td>
+<td>Khoảng 3 wt% graphene</td>
+<td>Dung lượng LFP tăng từ 150 lên 178 mAh/g</td>
+<td><strong>+19%</strong></td>
+<td>Chỉ tăng độ dẫn điện; ở cathode thương mại mức tăng thường chỉ khoảng 4–10%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Setyawati và cộng sự (2024), <em>Evergreen</em></td>
+<td>Graphene thay thế hoặc trộn với acetylene black (AB) trong cathode NMC</td>
+<td>So sánh AB, graphene và hỗn hợp AB/graphene tỉ lệ 1:1</td>
+<td>132 → 155,1 mAh/g (graphene); 161,3 mAh/g (AB + graphene)</td>
+<td><strong>+17,5% / +22,2%</strong></td>
+<td>Thêm quá nhiều graphene làm giảm dung lượng</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Esteve-Adell và cộng sự (2022), <em>Frontiers in Chemistry</em></td>
+<td>Graphene nanoplatelet (diện tích bề mặt 714 m²/g) pha vào anode graphite</td>
+<td>10 wt% graphene; so sánh với điện cực graphite</td>
+<td>Dung lượng chu kỳ đầu tăng từ 390 lên 505 mAh/g</td>
+<td><strong>+29,5%</strong></td>
+<td>Dung lượng hồi phục sau vài chu kỳ chỉ tăng khoảng 4%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Son và cộng sự (2015), <em>Nature Communications</em></td>
+<td>Graphene mọc trực tiếp trên hạt Si (không tạo SiC) làm anode composite</td>
+<td>Full cell với cathode LiCoO₂</td>
+<td>Dung lượng thể tích 2.500 mAh/cm³ (graphite thương mại ~550); full cell 972 Wh/L ở chu kỳ đầu và 700 Wh/L ở chu kỳ 200</td>
+<td><strong>≈1,8 lần (chu kỳ đầu) và 1,5 lần (chu kỳ 200) so với pin thương mại</strong></td>
+<td>Mức tăng chủ yếu nhờ Si; graphene đóng vai trò khung dẫn điện – cơ học</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Ni và cộng sự (2024), <em>Materials</em></td>
+<td>Composite Si/graphite/graphene phủ carbon</td>
+<td>Thử nghiệm 200 chu kỳ</td>
+<td>Độ giữ dung lượng 52,4% → 74,5%; hiệu suất coulomb đầu (ICE) 87,5% → 90,9%</td>
+<td><strong>+22,1 và +3,4 điểm phần trăm</strong></td>
+<td>Nguồn chỉ nêu cải thiện độ bền chu kỳ, không nêu mức tăng dung lượng</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Raccichini và cộng sự (2017), <em>Advanced Materials</em> (bản trực tuyến 2016)</td>
+<td>Tổng quan phê bình về anode chứa graphene</td>
+<td>Tổng hợp nhiều nghiên cứu half-cell và full cell</td>
+<td>Nhiều giá trị &gt;1.000 mAh/g chỉ có ở half-cell, kèm thế khử Li cao, mật độ thấp và ICE thấp</td>
+<td><strong>Không áp dụng (bài tổng quan)</strong></td>
+<td>Khó chuyển thành lợi ích thực ở full cell; chỉ ra các tuyên bố phóng đại và thiếu chuẩn đánh giá</td>
+</tr>
+</tbody>
+</table>
+<p>Bước 6: Kết luận và hạn chế</p>
+<p>Graphene <strong>có cải thiện</strong> dung lượng pin lithium-ion, nhưng mức cải thiện dao động từ vài phần trăm đến gần gấp đôi tùy vai trò của graphene, cấu trúc điện cực và cách đo (half-cell hay full cell). Vì vậy không nên suy ra một con số chung cho toàn bộ pin thương mại; cần kiểm chứng thêm ở full cell, mật độ vật liệu hoạt tính cao và quy mô sản xuất lớn.</p>
+<p>Hạn chế của báo cáo: chỉ phân tích 6 trong 38 bài; số liệu được lấy từ phần tóm tắt do công cụ AI cung cấp; Elicit chỉ đọc toàn văn 2 bài; bảng so sánh chưa bao quát hết các hệ cathode (như NCA, LiCoO₂).</p>
+<p>Danh mục tài liệu tham khảo (định dạng Harvard)</p>
+<p>Esteve-Adell, I., Porcel-Valenzuela, M., Zubizarreta, L., Gil-Agustí, M., García-Pellicer, M. and Quijano-Lopez, A. (2022) ‘Influence of the specific surface area of graphene nanoplatelets on the capacity of lithium-ion batteries’, <em>Frontiers in Chemistry</em>, 10, 807980. doi: 10.3389/fchem.2022.807980.</p>
+<p>Ni, C., Xia, C., Liu, W., Xu, W., Shan, Z., Lei, X., Qin, H. and Tao, Z. (2024) ‘Effect of graphene on the performance of silicon–carbon composite anode materials for lithium-ion batteries’, <em>Materials</em>, 17(3), 754. doi: 10.3390/ma17030754.</p>
+<p>Raccichini, R., Varzi, A., Wei, D. and Passerini, S. (2017) ‘Critical insight into the relentless progression toward graphene and graphene-containing materials for lithium-ion battery anodes’, <em>Advanced Materials</em>, 29(11), 1603421. doi: 10.1002/adma.201603421.</p>
+<p>Setyawati, R.B., Stulasti, K.N.R., Azinuddin, Y.R., Suci, W.G., Aliwarga, H.K., Dyartanti, E.R. and Purwanto, A. (2024) ‘The effects of graphene and acetylene black as conductive materials for lithium-ion batteries’, <em>Evergreen</em>, 11(3), pp. 2257–2264.</p>
+<p>Son, I.H., Park, J.H., Kwon, S., Park, S., Rümmeli, M.H., Bachmatiuk, A., Song, H.J., Ku, J., Choi, J.W., Choi, J., Doo, S.-G. and Chang, H. (2015) ‘Silicon carbide-free graphene growth on silicon for lithium-ion battery with high volumetric energy density’, <em>Nature Communications</em>, 6, 7393. doi: 10.1038/ncomms8393.</p>
+<p>Wang, J., Shen, Z. and Yi, M. (2019) ‘Liquid-exfoliated graphene as highly efficient conductive additives for cathodes in lithium ion batteries’, <em>Carbon</em>, 153, pp. 156–163. doi: 10.1016/j.carbon.2019.07.008.</p>
+</template>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T=["Thư mục","Nguồn tin","Prompt","Làm nhóm","AI tạo sinh","Liêm chính","Tổng quan"];
+const P=[
+["Quản lý tệp và thư mục","Bài 1, Máy tính và thiết bị ngoại vi","Quy trình 11 bước thao tác với tệp và thư mục bằng File Explorer trên Windows, mỗi bước có ảnh chụp minh họa.",["Tạo thư mục, tệp văn bản và thư mục con","Sao chép, di chuyển và đổi tên tệp","Xóa vào Thùng rác và xóa vĩnh viễn bằng Shift + Delete","15 hình minh họa"]],
+["Tìm kiếm và đánh giá nguồn học thuật","Bài 2, Khai thác dữ liệu và thông tin","Tìm kiếm và đánh giá độ tin cậy của 14 tài liệu về PCA và SVD trong giảm chiều dữ liệu.",["6 bài báo khoa học, 4 sách chuyên khảo, 4 nguồn mở","Chấm 5 tiêu chí, mỗi tiêu chí từ 0 đến 2 điểm","Danh mục tham khảo theo định dạng Harvard"]],
+["Viết prompt hiệu quả","Bài 3, Tổng quan về trí tuệ nhân tạo","Ba tác vụ học tập, mỗi tác vụ ba mức prompt, so sánh kết quả trên ChatGPT và Gemini.",["Tóm tắt tài liệu, giải thích khái niệm, tạo câu hỏi ôn tập","9 prompt chạy trên ChatGPT, 3 prompt nâng cao chạy thêm trên Gemini","Tự chấm điểm từ 1 đến 5 theo 5 tiêu chí"]],
+["Hồ sơ làm việc nhóm","Bài 4, Giao tiếp và hợp tác trong môi trường số","Hồ sơ của Nhóm 39 và video giữa kỳ về ứng dụng AI trong ngoại ngữ và giáo dục, phối hợp qua các công cụ trực tuyến.",["Mình là trưởng nhóm, điều phối công việc và kiểm duyệt cuối","6 buổi họp trực tuyến trên Google Meet, từ 22/11 đến 30/11","Claude, ChatGPT, Google Workspace, CapCut, Canva Napkin AI","Video 5 đến 7 phút có phụ đề, đăng công khai trên YouTube"],'<div class="vid"><button class="vp" type="button" data-v="npVTqk8x8d0"><span class="pb" aria-hidden="true"></span><span class="vt">Video giữa kỳ của Nhóm 39<small>Chủ đề làm việc nhóm. Bấm để phát</small></span></button><a class="vl" href="https://youtu.be/npVTqk8x8d0" target="_blank" rel="noopener">Mở video trên YouTube</a></div>'],
+["Sáng tạo nội dung bằng AI tạo sinh","Bài 5, Sáng tạo nội dung số","Bài viết “Học ngoại ngữ trong thời đại AI: công cụ hỗ trợ hay cái nạng?”, viết cùng ba công cụ AI và kiểm chứng số liệu.",["ChatGPT, Gemini và Claude chạy cùng một prompt gốc","Nhật ký các lần dùng AI, cách chỉnh sửa và tích hợp","Số liệu thiếu nguồn bị đánh dấu hoặc loại bỏ"]],
+["Dùng AI có trách nhiệm trong học tập","Bài 6, An toàn và liêm chính học thuật","Phân tích chính sách dùng AI trong giáo dục, so sánh hai trường có quy định công khai và nêu quan điểm cá nhân.",["Thông tư 49/2026/TT-BGDĐT và khung của ĐHQGHN","So sánh ULIS (ĐHQGHN) với ĐH Mở TP.HCM","Minh bạch quá trình: khai báo công cụ và lưu prompt"]],
+["Tổng quan tài liệu bằng Consensus và Elicit","Bài 7, Tìm tài liệu khoa học với AI","Graphene cải thiện dung lượng pin lithium-ion ở mức nào? Tìm bằng hai công cụ AI và so sánh 6 bài báo.",["Consensus: đọc 104 bài, trích dẫn 38 bài; 84% trong 19 nghiên cứu cho thấy có cải thiện","Phụ gia hoặc pha graphite: mức tăng khoảng 5 đến 30%","Bảng so sánh 6 bài báo, mỗi bài trích xuất 5 nội dung"]]
+];
+$('.track').innerHTML=T.map((t,i)=>`<li><a href="#r${i+1}" style="--i:${i}"><b>Bài ${i+1}</b><br>${t}</a></li>`).join('');
+$('#list').innerHTML=P.map((p,i)=>`<article class="row rv${i?'':' open'}" id="r${i+1}"><button class="hd" aria-expanded="${!i}" aria-controls="p${i+1}"><span class="n">${i+1}</span><span class="t"><b>${p[0]}</b><small>${p[1]}</small></span><span class="pl" aria-hidden="true"></span></button><div class="pn" id="p${i+1}"><div><div class="in"><p>${p[2]}</p><ul class="fx">${p[3].map((f,k)=>`<li style="--k:${k}">${f}</li>`).join('')}</ul>${p[4]||''}<button class="rb" data-r="${i+1}">Đọc báo cáo đầy đủ</button></div></div></div></article>`).join('');
+$$('h2').forEach(h=>h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w"><i style="--d:${i}">${w}</i></span>`).join(' '));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.2});
+$$('h2,.rv').forEach(el=>io.observe(el));
+requestAnimationFrame(()=>requestAnimationFrame(()=>$('h1').classList.add('go')));
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.hd');if(!b)return;const o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+$('.track').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const r=$(a.hash);r.classList.add('open');$('.hd',r).setAttribute('aria-expanded','true');r.scrollIntoView({behavior:RM?'auto':'smooth'})});
+const H=$('header'),L=$$('nav a'),root=document.documentElement;let tk=false;
+addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const m=root.scrollHeight-innerHeight;root.style.setProperty('--p',m>0?scrollY/m:0);H.classList.toggle('s',scrollY>8);tk=false})},{passive:true});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('.sec').forEach(s=>spy.observe(s));
+const RD=$('#rd'),RB=$('#rdb');let last;
+function openR(i,b){RB.replaceChildren($('#rp'+i).content.cloneNode(true));$('#rdt').textContent=P[i-1][0];RB.scrollTop=0;last=b;RD.hidden=false;root.style.overflow='hidden';requestAnimationFrame(()=>requestAnimationFrame(()=>{RD.classList.add('on');$('#rdx').focus()}))}
+function closeR(){RD.classList.remove('on');root.style.overflow='';setTimeout(()=>{RD.hidden=true;RB.replaceChildren();last&&last.focus()},RM?0:500)}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.rb');if(b)openR(b.dataset.r,b)});
+$('#rdx').addEventListener('click',closeR);
+RD.addEventListener('click',e=>{if(e.target===RD)closeR()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!RD.hidden)closeR()});
+$('#list').addEventListener('click',e=>{const v=e.target.closest('.vp');if(!v)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.v+'?autoplay=1&rel=0';f.title='Video giữa kỳ của Nhóm 39';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;v.replaceWith(f)});
+document.addEventListener('securitypolicyviolation',e=>{if(/youtube/.test(e.blockedURI)){const f=$('.vid iframe');if(f)f.outerHTML='<p class="vf">Khung phát bị chặn trong bản xem trước này. Bạn hãy mở video bằng liên kết bên dưới.</p>'}});
+</script>
+</body>
+</html>
